@@ -1,0 +1,1 @@
+var e=e=>document.querySelector(e),t=e=>Array.from(document.querySelectorAll(e)),n=(e,t,n)=>Math.min(n,Math.max(t,e)),r=matchMedia(`(prefers-reduced-motion: reduce)`),i=matchMedia(`(hover: hover) and (pointer: fine)`),a=()=>!r.matches;export{r as a,n as i,e as n,a as o,i as r,t};

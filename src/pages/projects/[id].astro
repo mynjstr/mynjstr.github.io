@@ -5,7 +5,7 @@ import Layout from '../../layouts/Layout.astro';
 import Diagram from '../../components/Diagram.astro';
 import Preview from '../../components/Preview.astro';
 import '../../styles/previews.css';
-import { orderedProjects } from '../../projects';
+import { demoSource, orderedProjects } from '../../projects';
 
 export async function getStaticPaths() {
   const projects = await orderedProjects();
@@ -20,7 +20,7 @@ const { data } = project;
 const { Content } = await render(project);
 ---
 <Layout page="case" title={data.title} description={data.summary}>
-  <main data-page="case">
+  <main id="main" data-page="case">
     <article>
       <div class="spread">
         <div class="demonstration">
@@ -29,7 +29,7 @@ const { Content } = await render(project);
         <div class="paper">
           <div class="paper-nav">
             <a href="/"><span aria-hidden="true">←</span> All projects</a>
-            <button type="button" data-replay hidden>Replay motion</button>
+            <a class="code-link" href={demoSource(project.id)}>View demo code on GitHub <span aria-hidden="true">↗</span></a>
           </div>
           <div class="story">
             <p class="folio">{data.meta}</p>

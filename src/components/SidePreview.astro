@@ -14,7 +14,7 @@ const nodes = [[150,34],[80,96],[220,96],[80,168],[220,168],[45,230],[115,230],[
     {graph && <>
       {pairs.map(([a,b]) => <line x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} opacity=".75" />)}
       {nodes.map(([cx,cy],i) => <g>
-        <circle cx={cx} cy={cy} r={i===0?26:18} fill="#241915" />
+        <circle cx={cx} cy={cy} r={i===0?26:18} fill="#191918" />
         <circle cx={cx} cy={cy} r={i===0?13:6} fill={i % 2 ? '#f69259' : '#ffd9a1'} />
       </g>)}
     </>}
@@ -28,7 +28,7 @@ const nodes = [[150,34],[80,96],[220,96],[80,168],[220,168],[45,230],[115,230],[
       <circle r="120" fill="#100e0f"/>
       {Array.from({length:19},(_,i)=><circle r={55+3.2*i} stroke-opacity=".3"/>)}
       <circle r="51" fill="currentColor"/>
-      <circle r="8" fill="#1c1412"/>
+      <circle r="8" fill="#191918"/>
     </g>}
     {ring && <g transform="translate(150 135)">
       <circle r="116" pathLength="90" stroke-dasharray=".45 .55" stroke-width="12"/>

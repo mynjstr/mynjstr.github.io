@@ -10,6 +10,7 @@ const projects = defineCollection({
     field: z.string().min(1),
     meta: z.string(),
     stack: z.array(z.string()).min(1),
+    contribution: z.string().min(1),
     summary: z.string().min(1),
     noteTitle: z.string().min(1),
   }),

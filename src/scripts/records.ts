@@ -47,7 +47,7 @@ function draw(message: string) {
       save(log.textContent);
       if (moving()) {
         disc.getAnimations().filter(a => a.id === 'spin').forEach(a => a.cancel());
-        disc.animate([{rotate:'0deg'},{rotate:'360deg'}], {id:'spin',duration:680,easing:'cubic-bezier(.17,.67,.34,1)'});
+        disc.animate([{rotate:'0deg'},{rotate:'360deg'}], {id:'spin',duration:510,easing:'cubic-bezier(.17,.67,.34,1)'});
       }
     });
     li.append(disc);
@@ -63,7 +63,7 @@ function draw(message: string) {
     if (previous === undefined || shift) {
       const from = previous === undefined ? 'translateY(8px) rotate(-55deg)' : 'translateX(' + shift + 'px)';
       li.animate([{transform: from, opacity: previous === undefined ? .3 : 1}, {transform:'none',opacity:1}],
-        {duration:340, easing:'cubic-bezier(.2,.75,.25,1)'});
+        {duration:280, easing:'cubic-bezier(.2,.75,.25,1)'});
     }
   }
 }

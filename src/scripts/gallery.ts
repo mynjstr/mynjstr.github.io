@@ -1,4 +1,4 @@
-import { find, all, limit, finePointer, moving } from './controls';
+import { find, all, limit, moving } from './controls';
 
 const reel = find('[data-reel]');
 const frames = all('.frame');
@@ -40,6 +40,10 @@ function label(index: number, animate: boolean) {
   find('[data-category]').textContent = project.dataset.field!;
   title.textContent = project.dataset.name!;
   title.href = project.dataset.href!;
+  find('[data-contribution-text]').textContent = project.dataset.contribution!;
+  const code = find<HTMLAnchorElement>('[data-code]');
+  code.href = project.dataset.source!;
+  code.setAttribute('aria-label', 'View ' + project.dataset.name + ' demo code on GitHub');
   const action = find<HTMLAnchorElement>('[data-try]');
   action.href = title.href;
   action.setAttribute('aria-label', 'View project ' + project.dataset.name);
@@ -53,7 +57,7 @@ function label(index: number, animate: boolean) {
   if (changed && animate && moving()) {
     const caption = find('.caption');
     caption.getAnimations().forEach(a => a.cancel());
-    caption.animate([{opacity:.35,transform:'translateY(7px)'},{opacity:1,transform:'none'}], { duration: 225, easing: 'ease-out' });
+    caption.animate([{opacity:.35,transform:'translateY(7px)'},{opacity:1,transform:'none'}], { duration: 180, easing: 'ease-out' });
   }
 }
 function settle(target: number, animate = true, persist = true) {
@@ -71,7 +75,7 @@ function settle(target: number, animate = true, persist = true) {
     return;
   }
   const time = performance.now();
-  const ms = limit(225 + Math.abs(distance) * 175,240,460);
+  const ms = limit(200 + Math.abs(distance) * 80,225,295);
   function tick(now: number) {
     const v = limit((now - time) / ms,0,1);
     position = start + distance * (1 - (1 - v) ** 3.5);
@@ -84,7 +88,7 @@ function settle(target: number, animate = true, persist = true) {
 function advance(step: number, keyboard = false) {
   if (drag) return;
   const target = aim + step;
-  settle(target);
+  settle(target, !keyboard);
   if (keyboard) title.focus({ preventScroll: true });
 }
 frames.forEach((frame,i) => {
@@ -192,5 +196,3 @@ if (!Number.isInteger(initial) || initial < 0 || initial >= size) {
 }
 settle(initial, false);
 reel.dataset.ready = '';
-find('[data-hint]').textContent = finePointer.matches
-  ? 'Drag or use the arrows' : 'Swipe to browse';

@@ -7,8 +7,15 @@ test('all projects load locally with outside requests blocked', async ({ page, b
   page.on('response', res => { if (res.status() >= 400) errors.push(res.url()); });
   await page.goto('/');
   await expect(page.locator('[data-ready]')).toBeVisible();
-  const links = await page.locator('.index a').evaluateAll(items => items.map(el => el.getAttribute('href')!));
+  const links = await page.locator('.index .entry').evaluateAll(items => items.map(el => el.getAttribute('href')!));
   expect(links.length).toBeGreaterThanOrEqual(6);
+  const sources = await page.locator('.index .code-link').evaluateAll(nodes => nodes.map(n => n.getAttribute('href')!));
+  expect(new Set(sources).size).toBe(links.length);
+  for (const [i, source] of sources.entries()) {
+    await expect(page.locator('[data-code]')).toHaveAttribute('href', source);
+    await expect(page.locator('[data-try]')).toHaveJSProperty('href', new URL(links[i],baseURL).href);
+    await page.locator('.next').click();
+  }
   expect(links.filter(path => path.includes('codetunes'))).toHaveLength(1);
   expect(links).not.toContain('/projects/qa/');
   for (const [i, url] of links.entries()) {
@@ -16,6 +23,9 @@ test('all projects load locally with outside requests blocked', async ({ page, b
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('.following')).toHaveAttribute('href', links[(i+1)%links.length]);
     await expect(page.locator('.preview .controls')).toBeVisible();
+    await expect(page.locator('.code-link')).toHaveAttribute('href', sources[i]);
+    await expect(page.locator('[data-replay],button[data-motion]')).toHaveCount(0);
+
     expect(await page.locator('img').evaluateAll(images => images.every(img => img instanceof HTMLImageElement && img.naturalWidth > 0))).toBeTruthy();
   }
   expect(errors).toEqual([]);
@@ -44,11 +54,11 @@ test('keyboard, history, rapid navigation and motion preferences', async ({ page
   await expect(page.locator('[data-title]')).toHaveText('Enterprise Network Architecture');
   await page.locator('.next').click();
   await page.locator('.previous').click();
-  await page.locator('button[data-motion]').click();
-  await expect(page.locator('button[data-motion]')).toHaveAttribute('aria-pressed','false');
+  await page.emulateMedia({ reducedMotion:'reduce' });
+  await expect(page.locator('#tiedra-folio')).toHaveAttribute('data-motion-state','off');
   await page.locator('[data-title]').click();
   await expect(page.locator('h1')).toHaveText('Enterprise Network Architecture');
-  await expect(page.locator('[data-replay]')).toBeHidden();
+  await expect(page.locator('[data-replay]')).toHaveCount(0);
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(new URL('/',page.url()).href);
   await expect(page.locator('[data-title]')).toHaveText('Enterprise Network Architecture');
@@ -66,7 +76,7 @@ test('drag, reverse, resize and use a control without an accidental page open', 
   await expect(page.locator('[data-title]')).toHaveText('Enterprise Network Architecture');
   await page.setViewportSize({width:850,height:940});
   await page.locator('[data-ping]').click();
-  await page.locator('button[data-motion]').click();
+  await page.emulateMedia({ reducedMotion:'reduce' });
   await expect(page.locator('[data-result]')).toContainText('Timeout');
   await page.locator('[data-route-state=restored]').click();
   await page.locator('[data-ping]').click();
@@ -134,7 +144,7 @@ test('horizontal wheel wraps to the analysis and a chart filter follows the proj
 test('touch, small screens, reduced motion and keyboard magnifier', async ({ browser, baseURL }) => {
   const page = await browser.newPage({baseURL, hasTouch:true, reducedMotion:'reduce', viewport:{width:320,height:640}});
   await page.goto('/');
-  await expect(page.locator('button[data-motion]')).toBeDisabled();
+  await expect(page.locator('#tiedra-folio')).toHaveAttribute('data-motion-state','off');
   await page.locator('[data-add]').tap();
   await expect(page.locator('.disc')).toHaveCount(5);
   for (let i=0; i<6; i++) {
@@ -145,9 +155,16 @@ test('touch, small screens, reduced motion and keyboard magnifier', async ({ bro
   await page.locator('.next').tap();
   await page.locator('[data-try]').tap();
   await expect(page.locator('[data-replay]')).toBeHidden();
-  await page.locator('[data-view=close]').tap();
-  await page.locator('.inspect').tap();
-  await expect(page.locator('.lens')).toBeVisible();
+  for (const key of ['capture', 'first', 'second', 'map']) {
+    await page.locator('[data-view=' + key + ']').tap();
+    const image = page.locator('.inspect img:visible');
+    await expect(image).toHaveAttribute('data-picture', key);
+    await expect(page.locator('[data-original]')).toHaveJSProperty('href', new URL((await image.getAttribute('src'))!,baseURL).href);
+    expect(await image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThanOrEqual(1680);
+    await page.locator('.inspect').tap();
+    await expect(page.locator('.lens')).toBeVisible();
+    await expect(page.locator('.lens')).toHaveCSS('background-image',new RegExp((await image.getAttribute('src'))!));
+  }
   await page.locator('.inspect').press('ArrowRight');
   await page.keyboard.press('Escape');
   await expect(page.locator('.lens')).toBeHidden();
@@ -159,8 +176,7 @@ test('touch, small screens, reduced motion and keyboard magnifier', async ({ bro
 test('project index and case studies work without scripts', async ({ browser, baseURL }) => {
   const page = await browser.newPage({baseURL, javaScriptEnabled:false});
   await page.goto('/');
-  await page.locator('summary').click();
-  await page.locator('.index a').first().click();
+  await page.locator('.index .entry').first().click();
   await expect(page.locator('h1')).toHaveText('CodeTunes');
   await expect(page.locator('.application')).toBeVisible();
   await page.close();
@@ -186,7 +202,7 @@ test('selecting a neighboring preview animates to a case and back to the same pr
   await page.locator('.frame[aria-current] .expand').click();
   await expect(page).toHaveURL(/projects\/network\//);
   await expect(page.locator('html')).toHaveAttribute('data-arrived','true');
-  await page.locator('.paper-nav a').click();
+  await page.getByRole('link',{name:'All projects'}).click();
   await expect(page.locator('[data-title]')).toHaveText('Enterprise Network Architecture');
   await expect(page.locator('html')).toHaveAttribute('data-arrived','true');
   expect(errors).toEqual([]);

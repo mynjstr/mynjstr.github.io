@@ -4,10 +4,11 @@ title: "CodeTunes"
 field: "Software development"
 meta: "Data structures and algorithms"
 stack: ["Python","Flask","JavaScript","Canvas","SVG"]
-summary: "Remove a record from a playlist and watch the links change. CodeTunes turns six data structures and algorithms into interactive labs, from queue operations to finding a train route through Metro Manila."
-noteTitle: "From coursework to CodeTunes"
+contribution: "I built the linked list backend in Flask and led the standalone redesign."
+summary: "I built the linked list backend for our team’s data structures project. For the standalone edition, I led the interface redesign and the backend refactor."
+noteTitle: "From playlists to rail routes"
 ---
 
-I built backend features for the original team project, including the linked list. I later directed an AI-assisted redesign of the interface and a refactor of the backend for the standalone edition.
+CodeTunes has six labs. In the playlist, removing a record connects its two neighbors. Switching to a queue or stack changes which record comes out next.
 
-The rail planner uses Dijkstra’s algorithm to compare routes by distance. Its tests compare all 2,601 ordered station pairs with NetworkX and check that each path adds up to the expected distance.
+The Metro Manila rail planner uses Dijkstra’s algorithm to find the shortest route. The test suite checks all 2,601 ordered station pairs against NetworkX and sums each route’s segments to verify its distance.

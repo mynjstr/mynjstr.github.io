@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1060" viewBox="0 0 1680 1060" role="img" aria-labelledby="title desc">
+  <title id="title">Two-floor office network</title>
+  <desc id="desc">The office router connects to two core switches. Five switches on the first floor and both distribution switches on the second floor connect to both cores. Four more access switches connect to both distribution switches. The colored lines group separate physical links by their upstream switch.</desc>
+  <style>
+    text { font-family:Arial,sans-serif; text-anchor:middle }
+    .label { font-size:24px; font-weight:700 }
+    .sub { font-size:21px }
+    .floor { font-size:23px; letter-spacing:2px; font-weight:bold; text-anchor:start; fill:#904324 }
+    path { fill:none; stroke-width:3 }
+    .a { stroke:#a3461d }
+    .b { stroke:#216277; stroke-dasharray:9 5 }
+    .pair { stroke:#1b2528 }
+  </style>
+  <rect width="1680" height="1060" fill="#faf9f5"/>
+  <rect y="603" width="1680" height="457" fill="#e6edec"/>
+  <text x="48" y="64" class="floor">FLOOR 01</text>
+  <text x="48" y="98" class="sub" style="text-anchor:start">Core and access</text>
+  <text x="1615" y="684" class="floor" style="text-anchor:end">FLOOR 02</text>
+  <text x="1615" y="718" class="sub" style="text-anchor:end">Distribution and access</text>
+  <g class="pair">
+    <path d="M422 92H500 M710 92H745 M839 139V176 H550V223 M839 176H1130V223"/>
+    <path d="M680 265H1000 M680 275H1000 M680 698H1000 M680 708H1000"/>
+  </g>
+  <path class="a" d="M550 317V381 H80V594H500V656 M550 381H1568V594H1080V656
+    M224 381V461 M524 381V461 M824 381V461 M1124 381V461 M1424 381V461
+    M550 750V807H284M550 807H1364 M284 807V900 M644 807V900 M1004 807V900 M1364 807V900"/>
+  <path class="b" d="M1130 317V419 H112V620H600V656 M1130 419H1600V620H1180V656
+    M256 419V461 M556 419V461 M856 419V461 M1156 419V461 M1456 419V461
+    M1130 750V847H316M1130 847H1396 M316 847V900 M676 847V900 M1036 847V900 M1396 847V900"/>
+  <g stroke-width="2">
+    <path d="M1130 60H1200" class="a"/>
+    <path d="M1130 98H1200" class="b"/>
+    <path d="M1130 131H1200 M1130 141H1200" class="pair"/>
+    <text x="1220" y="68" style="text-anchor:start" class="sub">Uplinks to switch 1</text>
+    <text x="1220" y="106" style="text-anchor:start" class="sub">Uplinks to switch 2</text>
+    <text x="1220" y="144" style="text-anchor:start" class="sub">Two physical links</text>
+  </g>
+  <g transform="translate(320 92)">
+    <rect x="-102" y="-47" width="204" height="94" fill="#fff" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="#1b2528">Test server</text>
+    <text y="26" class="sub" fill="#415058">Simulated ISP</text>
+  </g>
+  <g transform="translate(605 92)">
+    <rect x="-105" y="-47" width="210" height="94" fill="#fff" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="#1b2528">ISP router</text>
+    <text y="26" class="sub" fill="#415058">Return route</text>
+  </g>
+  <g transform="translate(855 92)">
+    <rect x="-110" y="-47" width="220" height="94" fill="#fff" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="#1b2528">Office edge</text>
+    <text y="26" class="sub" fill="#415058">Router</text>
+  </g>
+  <g transform="translate(550 270)">
+    <rect x="-130" y="-47" width="260" height="94" fill="#1b2528" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="white">Core 1</text>
+    <text y="26" class="sub" fill="#d7e1e0">Multilayer switch</text>
+  </g>
+  <g transform="translate(1130 270)">
+    <rect x="-130" y="-47" width="260" height="94" fill="#1b2528" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="white">Core 2</text>
+    <text y="26" class="sub" fill="#d7e1e0">Multilayer switch</text>
+  </g>
+  <g transform="translate(240 508)">
+    <rect x="-123" y="-47" width="246" height="94" fill="#fff" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="#1b2528">Server room</text>
+    <text y="26" class="sub" fill="#415058">7 endpoints</text>
+  </g>
+  <g transform="translate(540 508)">
+    <rect x="-123" y="-47" width="246" height="94" fill="#fff" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="#1b2528">Reception</text>
+    <text y="26" class="sub" fill="#415058">8 endpoints</text>
+  </g>
+  <g transform="translate(840 508)">
+    <rect x="-123" y="-47" width="246" height="94" fill="#fff" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="#1b2528">Staff office 1</text>
+    <text y="26" class="sub" fill="#415058">17 endpoints</text>
+  </g>
+  <g transform="translate(1140 508)">
+    <rect x="-123" y="-47" width="246" height="94" fill="#fff" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="#1b2528">Human resources</text>
+    <text y="26" class="sub" fill="#415058">8 endpoints</text>
+  </g>
+  <g transform="translate(1440 508)">
+    <rect x="-123" y="-47" width="246" height="94" fill="#fff" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="#1b2528">IT and security</text>
+    <text y="26" class="sub" fill="#415058">17 endpoints</text>
+  </g>
+  <g transform="translate(550 703)">
+    <rect x="-130" y="-47" width="260" height="94" fill="#1b2528" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="white">Distribution 1</text>
+    <text y="26" class="sub" fill="#d7e1e0">IDF switch</text>
+  </g>
+  <g transform="translate(1130 703)">
+    <rect x="-130" y="-47" width="260" height="94" fill="#1b2528" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="white">Distribution 2</text>
+    <text y="26" class="sub" fill="#d7e1e0">IDF switch</text>
+  </g>
+  <g transform="translate(300 947)">
+    <rect x="-140" y="-47" width="280" height="94" fill="#fff" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="#1b2528">Staff office 2</text>
+    <text y="26" class="sub" fill="#415058">19 endpoints</text>
+  </g>
+  <g transform="translate(660 947)">
+    <rect x="-140" y="-47" width="280" height="94" fill="#fff" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="#1b2528">IT and lounge</text>
+    <text y="26" class="sub" fill="#415058">7 endpoints</text>
+  </g>
+  <g transform="translate(1020 947)">
+    <rect x="-140" y="-47" width="280" height="94" fill="#fff" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="#1b2528">Training room</text>
+    <text y="26" class="sub" fill="#415058">13 endpoints</text>
+  </g>
+  <g transform="translate(1380 947)">
+    <rect x="-140" y="-47" width="280" height="94" fill="#fff" stroke="#1b2528" stroke-width="2"/>
+    <text y="-5" class="label" fill="#1b2528">Executive / conference</text>
+    <text y="26" class="sub" fill="#415058">10 endpoints</text>
+  </g>
+</svg>

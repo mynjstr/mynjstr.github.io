@@ -9,13 +9,13 @@ I’m a computer engineering student at the Polytechnic University of the Philip
 | Case study | What to try |
 | --- | --- |
 | [CodeTunes](https://mynjstr.github.io/projects/codetunes/) | Remove a record from a linked list and compare stack and queue behavior |
-| [Enterprise Network Architecture](https://mynjstr.github.io/projects/network/) | Replay a ping before and after a routing repair, then inspect both floors in the Packet Tracer diagrams |
+| [Enterprise Network Architecture](https://mynjstr.github.io/projects/network/) | Replay a ping before and after a routing repair, then inspect the scalable network diagram, original Packet Tracer view and both floor plans |
 | [NovaMart](https://mynjstr.github.io/projects/novamart/) | Adjust the age of a sample order and change the membership tier to test a return policy |
 | [Chatbot Evaluation](https://mynjstr.github.io/projects/chatbot-evaluation/) | Change the details of a bug report and see which question the bot should ask next |
 | [Customer Support Agent](https://mynjstr.github.io/projects/customer-support/) | Compare loyalty quotes with the redemption service available and unavailable |
 | [Fragrance Ratings](https://mynjstr.github.io/projects/fragrance-ratings/) | Vary a sample threshold to see how it changes a ranking drawn from 24,063 fragrances |
 
-The previews run in the browser. They demonstrate selected behaviors from the projects using representative inputs, test outcomes and aggregate analysis results. Each case study explains the original implementation and my role. Opening a case study preserves the demo choices for the current tab when session storage is available.
+The previews run in the browser. They demonstrate selected behaviors from the projects using representative inputs, test outcomes and aggregate analysis results. Each case study explains the original implementation and my role. Each GitHub link in the project list opens the public demo code for that example. Opening a case study preserves the demo choices for the current tab when session storage is available.
 
 ## Technology stack
 
@@ -44,7 +44,7 @@ The deployed site is static. Images and fonts are served from the same origin. T
 | `tests/` | Browser tests and local preview setup |
 | `docs/` | Generated GitHub Pages output |
 
-Each project filename becomes its URL. Both the home gallery and the next-project link use the same collection. Ordinary links and the project index work without JavaScript. Visitors can use the arrow keys to browse, Enter to open a project and Escape to return. The motion control respects the operating system’s reduced-motion preference.
+Each project filename becomes its URL. Both the home gallery and the next-project link use the same collection. Ordinary links and the project index work without JavaScript. Visitors can use the arrow keys to browse, Enter to open a project and Escape to return. The site follows the operating system’s reduced-motion preference, including changes during a demonstration.
 
 ## Local development
 
@@ -72,8 +72,8 @@ The browser suite exercises the demos, input and navigation behavior, motion pre
 ## Adding a project
 
 1. Copy an existing Markdown file in `src/content/projects/` and give it a unique lowercase filename.
-2. Set the order, title, field, context, technology list, summary and section heading. Describe the implementation and individual contribution in the body.
-3. Build an interactive example in `src/components/previews/`. Register it by filename stem in `src/components/Preview.astro` and add the neighboring gallery view to `src/components/SidePreview.astro`. Use local assets and record any sources in [CREDITS.md](CREDITS.md).
+2. Set the order, title, field, context, contribution, technology list, summary and section heading. Describe the implementation and individual contribution in the body.
+3. Build an interactive example in `src/components/previews/`. Register it by filename stem in `src/components/Preview.astro`, map the demo source file in `src/projects.ts` and add the neighboring gallery view to `src/components/SidePreview.astro`. Use local assets and record any sources in [CREDITS.md](CREDITS.md).
 4. Add a Playwright test for the new interaction. Run `npm run verify` and check both the desktop and phone layouts. Review the generated files for private material.
 
 ## Publishing

@@ -9,40 +9,16 @@ window.addEventListener('pageswap', event => {
 });
 
 const root = find('#tiedra-folio');
-const motion = find<HTMLButtonElement>('button[data-motion]');
-const replay = document.querySelector<HTMLButtonElement>('[data-replay]');
-
 function syncMotion() {
-  const on = moving();
-  root.dataset.motionState = on ? 'on' : 'off';
-  motion.hidden = false;
-  motion.disabled = media.matches;
-  motion.setAttribute('aria-pressed', String(on));
-  motion.querySelector('span')!.textContent = on ? 'Motion on' : media.matches ? 'Reduced motion' : 'Motion off';
-  if (replay) replay.hidden = !on;
-  if (!on) document.getAnimations().forEach(anim => anim.cancel());
+  root.dataset.motionState = moving() ? 'on' : 'off';
+  if (!moving()) document.getAnimations().forEach(animation => animation.cancel());
   document.dispatchEvent(new Event('motionchange'));
 }
 
-motion.addEventListener('click', () => {
-  const state = moving() ? 'off' : 'on';
-  document.documentElement.dataset.motion = state;
-  try { localStorage.setItem('motion', state); } catch {}
-  syncMotion();
-});
 media.addEventListener('change', syncMotion);
-window.addEventListener('pageshow', () => {
-  try { document.documentElement.dataset.motion = localStorage.getItem('motion') || 'on'; } catch {}
-  syncMotion();
-});
+window.addEventListener('pageshow', syncMotion);
 syncMotion();
-replay?.addEventListener('click', () => {
-  if (!moving()) return;
-  const spread = find('.spread');
-  spread.classList.add('restart');
-  void spread.offsetWidth;
-  spread.classList.remove('restart');
-});
+
 document.addEventListener('keydown', event => {
   if (!event.defaultPrevented && event.key === 'Escape' && location.pathname !== '/') {
     location.assign('/');

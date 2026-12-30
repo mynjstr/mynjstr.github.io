@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" fill="none">
+  <circle r="50" fill="#0b0b0a"/>
+  <g stroke="#474744" stroke-width=".7">
+    <circle r="48"/>
+    <circle r="46"/>
+    <circle r="44"/>
+    <circle r="42"/>
+    <circle r="40"/>
+    <circle r="38"/>
+    <circle r="36"/>
+    <circle r="34"/>
+    <circle r="32"/>
+    <circle r="30"/>
+    <circle r="28"/>
+    <circle r="26"/>
+    <circle r="24"/>
+  </g>
+  <g stroke="#989690" stroke-width="1.2" stroke-linecap="round">
+    <path d="M-44 0a44 44 0 0 1 22-38.1M44 0a44 44 0 0 1-22 38.1"/>
+    <path d="M-38 0a38 38 0 0 1 11-26.8M38 0a38 38 0 0 1-11 26.8"/>
+    <path d="M-32 0a32 32 0 0 1 16-27.7M32 0a32 32 0 0 1-16 27.7"/>
+  </g>
+</svg>

@@ -13,7 +13,7 @@ function showLens() {
   const w = img.clientWidth, h = img.clientHeight;
   if (!w || !h) return;
   const side = Math.min(h,w,Math.round(limit(w * .23,104,205)));
-  const zoom = Math.max(2.45, img.naturalWidth / w * 1.35);
+  const zoom = Math.max(2.2, img.naturalWidth / w * .93);
   const left = limit(x * w - side/2,0,w-side);
   const top = limit(y * h - side/2,0,h-side);
   const u = limit(x * w * zoom - side/2,0,w*zoom-side);
@@ -56,17 +56,17 @@ inspect.addEventListener('keydown',e => {
 function switchDiagram(view?: string) {
   closeLens();
   x = y = .5;
-  const tab = view === 'close' ? 'close' : 'wide';
-  all('[data-view]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.view === tab)));
-  all('.inspect img').forEach((img,i) => {img.hidden = i !== Number(tab === 'close');});
-  lens.style.backgroundImage = 'url("' + find('.inspect img:not([hidden])').getAttribute('src') + '")';
+  const pictures = all<HTMLImageElement>('[data-picture]');
+  const chosen = pictures.find(img => img.dataset.picture === view) ?? pictures[0];
+  all('[data-view]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.view === chosen.dataset.picture)));
+  pictures.forEach(img => { img.hidden = img !== chosen; });
+  lens.style.backgroundImage = 'url("' + chosen.src + '")';
+  find('[data-note]').textContent = chosen.dataset.caption!;
+  const link = find<HTMLAnchorElement>('[data-original]');
+  link.href = chosen.src;
+  link.setAttribute('aria-label', 'Open full size ' + find('[data-view][aria-pressed=true]').textContent);
 }
-all('[data-view]').forEach(b => b.addEventListener('click',() => {
-  switchDiagram(b.dataset.view);
-
-}));
-
-
+all('[data-view]').forEach(button => button.addEventListener('click',() => switchDiagram(button.dataset.view)));
 switchDiagram();
 function sync() {
   if (!pinned) closeLens();

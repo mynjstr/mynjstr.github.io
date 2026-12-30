@@ -1,8 +1,7 @@
 /* Each demonstration sizes itself to the gallery frame or the case study column. */
 #tiedra-folio .preview {
   --sun: #ffab70;
-  --haze: #7c3626;
-  --surface-ink: #1a1313;
+  --surface-ink: #191918;
   container-type: inline-size;
   position: relative;
   display: grid;
@@ -10,8 +9,8 @@
   place-items: center;
   height: 100%;
   width: 100%;
-  background: radial-gradient(ellipse 95% 145% at 105% 112%,var(--haze),transparent 79%),var(--surface-ink);
-  color: #fff6ed;
+  background:var(--surface-ink);
+  color: var(--ivory);
   isolation: isolate;
 }
 #tiedra-folio .demonstration .preview {min-height: 430px; padding-block: 48px}
@@ -35,12 +34,12 @@
   gap: .3em;
   margin:0 0 8px;
 }
-#tiedra-folio .controls :is(.guide,.feedback) {color:#ebdcd3; text-wrap:pretty}
+#tiedra-folio .controls :is(.guide,.feedback) {color:#dad9d4; text-wrap:pretty}
 #tiedra-folio .controls :is(.feedback,small) {font-size:clamp(14px,2.4cqw,16px)}
 #tiedra-folio .controls .feedback {margin-top:11px}
 #tiedra-folio :is(.choices,.actions) {display:flex; gap:clamp(12px,4cqw,28px); align-items:center}
 #tiedra-folio .choices {margin:5px 0 8px}
-#tiedra-folio .choices button {position:relative; min-width:44px; justify-content:center; color:#efd8c8}
+#tiedra-folio .choices button {position:relative; min-width:44px; justify-content:center; color:var(--ivory)}
 #tiedra-folio .choices button[aria-pressed=true] {color:var(--sun)}
 #tiedra-folio .choices button::after {
   content:""; position:absolute; bottom:4px; left:0; right:0; height:2px;
@@ -66,8 +65,7 @@
 
 #tiedra-folio [data-demo=codetunes] {
   --sun:#ff9858;
-  background:radial-gradient(ellipse 83% 78% at 80% 101%, #a14420 0%, #592618 42%, transparent 100%),
-             linear-gradient(123deg,#171414 16%, #281a16 70%, #45231c 100%);
+  --surface-ink:#1c1c1a;
 }
 #tiedra-folio .records {
   display:flex;
@@ -93,13 +91,11 @@
   display:grid; place-items:center; border-radius:50%;
   background:#0c0909;
   border:1px solid #ba82665e;
-  box-shadow:0 9px 14px #09060761, inset 0 0 0 2px #090807;
+
 }
 #tiedra-folio .records .disc::before {
   content:""; position:absolute; inset:3%; border-radius:inherit;
-  background:repeating-radial-gradient(circle at center, #18141955 0 1px, #e7e6e018 1.1px 1.45px,transparent 1.6px 2.4px),
-             conic-gradient(from -25deg,#0c0c0d 0deg, #453b3b 31deg, #1c1b1b 59deg, #080708 82deg, #141313 138deg,
-                 #61544c 165deg,#121011 193deg,#070707 246deg,#51403a 312deg,#0c0c0d 360deg);
+  background:url("/assets/record.svg") center/contain no-repeat;
 }
 #tiedra-folio .records .disc span {
   z-index:1; display:grid; place-items:center; width:43%; aspect-ratio:1; border-radius:50%;
@@ -109,33 +105,27 @@
 #tiedra-folio .records .disc[aria-pressed=true] {
   transform:translateY(-7px);
   border-color:var(--sun);
-  box-shadow:0 0 0 2px #14110f,0 0 0 4px var(--sun),0 12px 24px #210d08bf;
+  box-shadow:0 0 0 2px var(--surface-ink),0 0 0 4px var(--sun);
 }
 #tiedra-folio .records .disc:focus-visible {outline-offset:6px}
-#tiedra-folio [data-demo=network] {--haze:#633325; --surface-ink:#15181b}
 #tiedra-folio .pathway {display:block; width:100%; max-height:135px; margin:10px auto}
-#tiedra-folio .pathway [data-packet] {filter:drop-shadow(0 0 6px #ff8851)}
 #tiedra-folio .preview:has([data-route-state=restored][aria-pressed=true]) .backhaul {stroke:#ffcfa6}
-#tiedra-folio [data-demo=fragrance-ratings] {--haze:#843d39; --surface-ink:#26191e; --sun:#ffb592}
 #tiedra-folio .thresholds {display:flex; gap:3cqw; align-items:end; margin-top:16px}
 #tiedra-folio .thresholds button {display:grid; gap:0; flex:1; height:142px; grid-template-rows:108px 34px; align-items:end; justify-items:center}
 #tiedra-folio .thresholds .column {
   width:100%; height:var(--value);
-  background:linear-gradient(0deg,#a65337,#ffb48c); opacity:.55;
+  background:var(--sun); opacity:.45;
   transform-origin:bottom;
 }
 #tiedra-folio .thresholds button[aria-pressed=true] {font-weight:750; color:var(--sun)}
 #tiedra-folio .thresholds button[aria-pressed=true] .column {opacity:1; background:var(--sun)}
-#tiedra-folio [data-demo=novamart] {--haze:#884632; --surface-ink:#211920}
-#tiedra-folio [data-demo=chatbot-evaluation] {--haze:#64413a; --surface-ink:#1c191e}
-#tiedra-folio [data-demo=customer-support] {--haze:#81422a; --surface-ink:#191617}
 
 @container (max-width:480px) {
   #tiedra-folio .controls {width:90%}
   #tiedra-folio .controls h2 {margin-right:32px}
   #tiedra-folio .controls .report small {display:none}
   #tiedra-folio .actions {gap:3cqw}
-  #tiedra-folio .records {--disc:15.4cqw; --gap:3cqw}
+  #tiedra-folio .records {--disc:max(44px,15.4cqw); --gap:3cqw}
   #tiedra-folio .records:not(:has(li:nth-child(5))) {--disc:19cqw}
   #tiedra-folio .preview .expand {top:0;right:0}
   #tiedra-folio .pathway {margin-block:28px}
@@ -143,6 +133,7 @@
   #tiedra-folio .thresholds button {height:120px;grid-template-rows:86px 34px}
 }
 @container (max-width:310px) {
+  #tiedra-folio .records {--gap:2.2cqw}
   #tiedra-folio .actions {font-size:13px; gap:6px}
   #tiedra-folio .actions button:first-child {padding-inline:7px}
   #tiedra-folio .controls h2 {font-size:22px}
@@ -152,10 +143,10 @@
   #tiedra-folio .controls :is(.choices button,.actions :not(:first-child):enabled,.actions a):hover {text-decoration:underline; text-underline-offset:4px}
   #tiedra-folio .actions button:first-child:enabled:hover {background:#ffca96}
   #tiedra-folio .preview .expand:hover {color:white}
-  #tiedra-folio .thresholds button:hover .column {opacity:1}
+  #tiedra-folio .thresholds button:hover .column {opacity:.85}
 }
 @media (prefers-reduced-motion:no-preference) {
-  #tiedra-folio[data-motion-state=on] .disc::before {transition:transform .66s var(--ease)}
+  #tiedra-folio[data-motion-state=on] .disc::before {transition:transform .28s var(--ease)}
   #tiedra-folio[data-motion-state=on] .disc {transition:transform .23s var(--ease),box-shadow .23s var(--ease)}
   #tiedra-folio[data-motion-state=on] .column, #tiedra-folio[data-motion-state=on] .choices button::after {transition:opacity .28s,transform .3s var(--ease)}
 }

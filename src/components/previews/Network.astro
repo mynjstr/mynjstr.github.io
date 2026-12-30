@@ -1,5 +1,5 @@
 <h2>Trace a packet</h2>
-<p class="guide">Replay the HR workstation’s ping to the simulated ISP server.</p>
+<p class="guide">Send a test packet from HR to the simulated ISP server.</p>
 <div class="choices" role="group" aria-label="Return route">
   <button data-route-state="missing" aria-pressed="true">Before repair</button>
   <button data-route-state="restored" aria-pressed="false">After repair</button>
@@ -17,7 +17,7 @@
   ))}
   <circle data-packet cx="26" cy="32" r="8" fill="#f5865d"/>
 </svg>
-<div class="actions"><button data-ping>Send ping</button><a href={Astro.url.pathname === "/" ? "/projects/network/#topology" : "#topology"}>Inspect topology ↓</a></div>
+<div class="actions"><button data-ping>Send ping</button><a href={Astro.url.pathname === "/" ? "/projects/network/#topology" : "#topology"}>Map and floor plans ↓</a></div>
 <p class="feedback" data-result aria-live="polite">The ISP router has no route back to HR.</p>
 <script>
   import { all, find, moving } from '../../scripts/controls';
