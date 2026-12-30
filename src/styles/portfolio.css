@@ -1,0 +1,306 @@
+@font-face {
+  font-family: TiedraSans;
+  src: url("/assets/fonts/source-sans-3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: TiedraDisplay;
+  src: url("/assets/fonts/bodoni-moda.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+#tiedra-folio {
+  --ink: #0b0b0a;
+  --ivory: #faf6ef;
+  --quiet: #bab5ae;
+  --paper: #eeeee9;
+  --pencil: #4f504b;
+  --ember: #f5865d;
+  --gutter: clamp(17px, 4.4cqw, 84px);
+  --display: TiedraDisplay, "Times New Roman", serif;
+  --ease: cubic-bezier(.2,.75,.25,1);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: clip;
+  font: 450 16px/1.42 TiedraSans, "Segoe UI", sans-serif;
+  background: var(--ink);
+  color: var(--ivory);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+#tiedra-folio *, #tiedra-folio *::before, #tiedra-folio *::after {box-sizing: border-box}
+#tiedra-folio [hidden] {display: none !important}
+#tiedra-folio :is(p,h1,h2,figure) {margin: 0; color: inherit}
+#tiedra-folio :is(a,button) {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  text-decoration: none;
+  color: inherit;
+  font: inherit;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+#tiedra-folio :focus-visible {outline: 2px solid currentColor; outline-offset: 3px}
+#tiedra-folio :is(.mast,.colophon,.paper-nav,.evidence-head,.view-choice) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+#tiedra-folio .mast {
+  padding: clamp(10px,1.6cqw,24px) var(--gutter);
+  font-size: clamp(15px,1.35cqw,18px);
+  font-weight: 550;
+}
+#tiedra-folio .signature svg {width: clamp(42px,4.4cqw,58px)}
+#tiedra-folio nav {display: flex; gap: clamp(14px,3cqw,48px)}
+#tiedra-folio nav a {position: relative; justify-content: center; min-width: 44px}
+#tiedra-folio nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 6px;
+  height: 1px;
+  background: currentColor;
+}
+#tiedra-folio .nameplate {
+  text-align: center;
+  padding: clamp(12px,1.5cqw,28px) var(--gutter) clamp(28px,3.8cqw,60px);
+}
+#tiedra-folio .nameplate h1 {
+  font: 900 clamp(39px,8.6cqw,126px)/.89 TiedraSans, "Arial Black", sans-serif;
+  letter-spacing: .058em;
+  text-indent: .058em;
+  text-transform: uppercase;
+}
+#tiedra-folio .nameplate h1 span {display: block}
+#tiedra-folio .nameplate p {
+  margin-top: clamp(15px,1.85cqw,32px);
+  font: italic clamp(16px,1.94cqw,26px)/1.3 Georgia, "Times New Roman", serif;
+  color: #e4dcd0;
+}
+#tiedra-folio .reel {
+  --width: 49%;
+  width: 100%;
+  height: clamp(245px,31cqw,505px);
+  position: relative;
+  overflow: clip;
+  perspective: 1600px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#tiedra-folio .frame {
+  width: var(--width);
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: calc((100% - var(--width)) / 2);
+  overflow: hidden;
+  display: block;
+  background: #211b17;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  transform-origin: center;
+  -webkit-user-drag: none;
+}
+#tiedra-folio .frame:focus-visible {outline-offset: -4px; outline-color: var(--ivory)}
+#tiedra-folio .reel[data-dragging] .frame {cursor: grabbing}
+#tiedra-folio :is(.frame,.plate) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--focal,50%) 50%;
+  pointer-events: none;
+}
+#tiedra-folio .legend {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr min(65%,900px) 1fr;
+  padding: clamp(18px,2.3cqw,35px) var(--gutter) 12px;
+}
+#tiedra-folio .direction {justify-content: center; min-width: 44px}
+#tiedra-folio .direction svg {width: clamp(26px,4.1cqw,60px)}
+#tiedra-folio :is(.direction,[data-motion]) svg {stroke: currentColor; fill: none; stroke-width: 1.4}
+#tiedra-folio .previous {justify-self: start}
+#tiedra-folio .next {justify-self: end}
+#tiedra-folio .caption {min-width: 0; text-align: center}
+#tiedra-folio :is(.caption p,.folio) {
+  font-size: clamp(11px,1.2cqw,14px);
+  font-weight: 600;
+  letter-spacing: .145em;
+  text-transform: uppercase;
+}
+#tiedra-folio .caption p {display: flex; gap: 6px 1.5em; justify-content: center; flex-wrap: wrap; color: var(--quiet)}
+#tiedra-folio [data-count] {color: var(--ember); font-variant-numeric: tabular-nums}
+#tiedra-folio .caption h2 {
+  margin-top: 4px;
+  font: 400 clamp(24px,3.5cqw,54px)/1.18 var(--display);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+#tiedra-folio .caption a {letter-spacing: inherit; max-width: 100%; padding-bottom: 4px}
+#tiedra-folio .colophon {
+  padding: 8px var(--gutter) 14px;
+  color: var(--quiet);
+  font-size: clamp(13px,1.2cqw,16px);
+}
+#tiedra-folio [data-motion] {gap: 9px; font-weight: 550}
+#tiedra-folio [data-motion][aria-pressed=true] svg {stroke: var(--ember)}
+#tiedra-folio [data-motion]:disabled {opacity: 1}
+#tiedra-folio .spread {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  min-height: clamp(448px,53cqw,780px);
+}
+#tiedra-folio .plate {position: relative; overflow: hidden; background: #211b17}
+#tiedra-folio .plate img {position: absolute; inset: 0}
+#tiedra-folio :is(.paper,.evidence,.notes,.following,.about-copy) {color: #191916; background: var(--paper)}
+#tiedra-folio .paper {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px clamp(24px,3.6cqw,85px) clamp(44px,6.4cqw,108px);
+}
+#tiedra-folio .paper-nav {font-size: 15px; flex-wrap: wrap}
+#tiedra-folio [data-replay] {color: var(--pencil)}
+#tiedra-folio .story {margin-top: auto; padding-top: 44px}
+#tiedra-folio .folio {text-align: right; color: var(--pencil); margin-bottom: 14px}
+#tiedra-folio :is(.story,.about-copy) h1 {
+  font: 400 clamp(40px,6cqw,108px)/1.03 var(--display);
+  letter-spacing: -.055em;
+  text-align: right;
+  text-wrap: balance;
+}
+#tiedra-folio :is(.story .intro,.about-copy p,.notes p) {
+  max-width: 45ch;
+  font: 450 clamp(17px,1.84cqw,25px)/1.46 TiedraSans, sans-serif;
+  letter-spacing: -.012em;
+  color: var(--pencil);
+}
+#tiedra-folio .story .intro {margin-top: clamp(24px,3cqw,54px)}
+#tiedra-folio :is(.notes,.evidence) {padding: clamp(28px,5cqw,92px) var(--gutter)}
+#tiedra-folio .notes {display: grid; grid-template-columns: 1fr 2fr; gap: 14px 3cqw}
+#tiedra-folio .notes p {max-width: 58ch}
+#tiedra-folio :is(.notes,.evidence) h2 {font: 400 clamp(27px,3.5cqw,58px)/1.1 var(--display); letter-spacing: -.047em}
+#tiedra-folio .evidence {padding-bottom: 0}
+#tiedra-folio .evidence-head {flex-wrap: wrap; margin-bottom: 16px}
+#tiedra-folio .view-choice {font-size: 15px}
+#tiedra-folio .view-choice button[aria-pressed=true] {text-decoration: underline; text-underline-offset: .35em}
+#tiedra-folio .inspect {display: block; width: 100%; position: relative; overflow: hidden; cursor: zoom-in; touch-action: pan-y pinch-zoom}
+#tiedra-folio .inspect img {display: block; width: 100%; height: auto}
+#tiedra-folio .lens {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #171712;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+#tiedra-folio figcaption {color: var(--pencil); margin-top: 8px; font-size: 14px}
+#tiedra-folio .following {
+  padding: 24px var(--gutter);
+  border-top: 1px solid #c6c6be;
+  width: 100%;
+  justify-content: end;
+  font-size: clamp(17px,2cqw,30px);
+}
+#tiedra-folio .about-copy {padding: 18px var(--gutter) clamp(36px,6cqw,90px)}
+#tiedra-folio .about-copy h1 {margin: 5cqw 0 4cqw; font-size: clamp(38px,8cqw,116px)}
+#tiedra-folio .about-copy p, #tiedra-folio .profile {margin: 20px 0 0 32%; max-width: 50ch}
+#tiedra-folio .profile {font-size: 19px; text-decoration: underline; text-underline-offset: 5px}
+@media (min-width: 721px) and (min-aspect-ratio: 5/4) {
+  #tiedra-folio .mast {padding-block: clamp(6px,1.3svh,20px)}
+  #tiedra-folio .nameplate {padding-block: 1.4svh 4.1svh}
+  #tiedra-folio .nameplate h1 {font-size: clamp(54px,min(8.6cqw,11.45svh),156px)}
+  #tiedra-folio .nameplate p {font-size: clamp(16px,2.65svh,28px); margin-top: 2svh}
+  #tiedra-folio .reel {height: clamp(245px,min(32cqw,calc(48svh - 102px)),640px)}
+  #tiedra-folio .legend {padding-block: 2.5svh 1svh}
+  #tiedra-folio .caption h2 {font-size: clamp(25px,min(3.5cqw,5.3svh),56px)}
+  #tiedra-folio .colophon {padding-block: 2px 10px}
+}
+@media (hover: hover) and (pointer: fine) {
+  #tiedra-folio[data-motion-state=on] :is(.direction svg,.frame img,nav a) {transition: transform .24s var(--ease), color .16s ease}
+  #tiedra-folio[data-motion-state=on] .previous:hover svg {transform: translateX(-4px)}
+  #tiedra-folio[data-motion-state=on] .next:hover svg {transform: translateX(4px)}
+  #tiedra-folio[data-motion-state=on] .reel:not([data-dragging]) .frame:hover img {transform: scale(1.035)}
+  #tiedra-folio :is(nav a,.direction,[data-motion]:enabled):hover {color: var(--ember)}
+  #tiedra-folio :is(.paper-nav a,.paper-nav button,.following,.about-copy a):hover {text-decoration: underline; text-underline-offset: .3em}
+}
+@container (max-width: 720px) {
+  #tiedra-folio .nameplate {padding-block: 28px 34px}
+  #tiedra-folio .nameplate h1 {font-size: 12cqw}
+  #tiedra-folio .reel {--width: 74%; height: 65cqw}
+  #tiedra-folio .legend {grid-template-columns: 44px 1fr 44px; gap: 6px; padding-inline: 2cqw}
+  #tiedra-folio .caption h2 {font-size: clamp(23px,5.6cqw,34px)}
+  #tiedra-folio .caption p {letter-spacing: .08em; gap: 3px 10px}
+  #tiedra-folio .spread {grid-template-columns: 1fr; min-height: 0}
+  #tiedra-folio .plate {height: 59cqw}
+  #tiedra-folio .paper {padding: 9px var(--gutter) 34px}
+  #tiedra-folio .story {padding-top: 36px}
+  #tiedra-folio .story h1 {font-size: 10.5cqw}
+  #tiedra-folio .story .intro {margin-top: 20px}
+  #tiedra-folio .notes {grid-template-columns: 1fr}
+  #tiedra-folio .about-copy p, #tiedra-folio .profile {margin-left: 0}
+  #tiedra-folio .colophon {padding-top: 0; font-size: 13px; gap: 8px}
+}
+@media (prefers-reduced-motion: reduce) {
+  #tiedra-folio * {transition: none !important; animation: none !important; scroll-behavior: auto !important}
+  #tiedra-folio :is(.frame img,.direction svg) {transform: none !important}
+}
+
+body {margin: 0; background: #0b0b0a}
+button:enabled, summary {cursor: pointer}
+#tiedra-folio {min-height: 100svh}
+#tiedra-folio .evidence {padding-block: 0 var(--gutter)}
+#tiedra-folio .index {padding: 0 var(--gutter); margin: 0 auto; max-width: 1100px}
+#tiedra-folio .index summary {width: fit-content; padding: 12px; margin: auto; color: var(--quiet)}
+#tiedra-folio .index ol {list-style: none; padding: 0}
+#tiedra-folio .index li {border-top: 1px solid #393832}
+#tiedra-folio .index a {display: flex; justify-content: space-between; padding-block: 12px; font-size: clamp(17px,2.2cqw,32px)}
+#tiedra-folio .index a small {color: var(--quiet); font-size: 15px; text-align: right}
+#tiedra-folio .index a:hover {color: var(--ember)}
+#tiedra-folio .notes p + p {margin-top: 1em}
+#tiedra-folio .reel:not([data-ready]) {display: flex; gap: 10px; overflow-x: auto; touch-action: auto}
+#tiedra-folio .reel:not([data-ready]) .frame {position: static; touch-action: auto}
+#tiedra-folio .reel:not([data-ready]) + .legend {display: none}
+@container (max-width: 470px) {
+  #tiedra-folio .index a {flex-direction: column; align-items: start}
+  #tiedra-folio .index a small {text-align: left}
+  #tiedra-folio .notes h2 {max-width: 18ch}
+}
+@keyframes rise {from {opacity: 0; transform: translateY(22px)}}
+@keyframes unfold {from {clip-path: inset(0 100% 0 0)} to {clip-path: inset(0)}}
+@keyframes arrive {from {transform: scale(1.055)}}
+@view-transition {navigation: auto}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion=off]) #tiedra-folio :is(.frame,.plate) img {view-transition-name: var(--photo)}
+  html:not([data-motion=off])::view-transition-group(*) {
+    animation-duration: .62s;
+    animation-timing-function: cubic-bezier(.22,.76,.18,1);
+  }
+  html:not([data-motion=off])::view-transition-old(*),
+  html:not([data-motion=off])::view-transition-new(*) {height: 100%; object-fit: cover}
+  html:not([data-motion=off])::view-transition-group(root) {animation-duration: .32s}
+  html:not([data-motion=off]) .spread:not(.restart) .paper {animation: unfold .54s var(--ease) both}
+  html:not([data-motion=off]) .spread:not(.restart) .plate img {animation: arrive .72s var(--ease) backwards}
+  html:not([data-motion=off]) .spread:not(.restart) .story > * {animation: rise .46s var(--ease) .12s backwards}
+  html:not([data-motion=off]) .spread:not(.restart) .story h1 {animation-delay: .2s}
+  html:not([data-motion=off]) .spread:not(.restart) .story .intro {animation-delay: .29s}
+}
+html[data-motion=off]::view-transition-group(*),
+html[data-motion=off]::view-transition-old(*),
+html[data-motion=off]::view-transition-new(*) {animation: none !important}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {animation: none !important}
+}

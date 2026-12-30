@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Cover from '../components/Cover.astro';
+import { orderedProjects } from '../projects';
+const projects = await orderedProjects();
+const first = projects[0];
+---
+<Layout page="work" title="Computer Engineering" description="Selected work by Jester Carl C. Tiedra in network engineering, software development, data analysis and applied AI.">
+  <main data-page="work">
+    <div class="nameplate">
+      <h1><span>Jester Carl</span> <span>C. Tiedra</span></h1>
+      <p>Computer engineering portfolio</p>
+    </div>
+    <section class="collection" aria-label="Selected work" aria-roledescription="carousel">
+      <div class="reel" data-reel>
+        {projects.map((project) => (
+          <a class="frame" href={`/projects/${project.id}/`} data-field={project.data.field}
+            data-name={project.data.title} aria-label={'Open ' + project.data.title} draggable="false">
+            <Cover project={project} />
+          </a>
+        ))}
+      </div>
+      <div class="legend">
+        <button class="direction previous" data-step="-1" aria-label="Previous project" type="button">
+          <svg viewBox="0 0 50 20" width="45" height="20" aria-hidden="true"><path d="M49 10H2M12 1l-10 9 10 9"/></svg>
+        </button>
+        <div class="caption" aria-live="polite" aria-atomic="true">
+          <p><span data-count>01 / {String(projects.length).padStart(2, '0')}</span><span data-category>{first.data.field}</span></p>
+          <h2><a href={`/projects/${first.id}/`} data-title>{first.data.title}</a></h2>
+        </div>
+        <button class="direction next" data-step="1" aria-label="Next project" type="button">
+          <svg viewBox="0 0 50 20" width="45" height="20" aria-hidden="true"><path d="M1 10h47M38 1l10 9-10 9"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+  <details class="index">
+    <summary>Project index</summary>
+    <ol>
+      {projects.map(({id, data}) => (
+        <li><a href={`/projects/${id}/`}><span>{data.title}</span><small>{data.field}</small></a></li>
+      ))}
+    </ol>
+  </details>
+</Layout>
+<script src="../scripts/gallery.ts"></script>

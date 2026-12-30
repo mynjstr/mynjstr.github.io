@@ -1,0 +1,23 @@
+# Private source material and local planning notes
+/TIEDRA - Resume.md
+/PORTFOLIO_BRIEF.md
+/private-review/
+/tmp/
+/AGENTS.md
+/DESIGN.md
+/portfolio-preview/
+*.pdf
+*.pcap
+*.pcapng
+*.pkt
+*.pka
+
+# Local settings and build output
+.env
+.env.*
+!.env.example
+node_modules/
+.astro/
+dist/
+playwright-report/
+test-results/

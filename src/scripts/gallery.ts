@@ -1,0 +1,178 @@
+import { find, all, limit, finePointer, moving } from './controls';
+
+const reel = find('[data-reel]');
+const frames = all<HTMLAnchorElement>('.frame');
+const size = frames.length;
+const title = find<HTMLAnchorElement>('[data-title]');
+const counter = find('[data-count]');
+const wrap = (n: number) => ((n % size) + size) % size;
+let selected = 0, position = 0, aim = 0, turn = 0;
+let blockedClick = false, settleFrame = 0, wheelTime = -Infinity;
+type Drag = {
+  id: number; x: number; y: number; origin: number; width: number;
+  lastX: number; time: number; velocity: number; active: boolean;
+};
+let drag: Drag | null = null;
+function save() {
+  try { history.replaceState({ selected }, ''); } catch {}
+}
+function cancelSettle() {
+  cancelAnimationFrame(settleFrame);
+  settleFrame = 0;
+}
+
+function draw() {
+  frames.forEach((frame,i) => {
+    const offset = wrap(i - position + size / 2) - size / 2;
+    const side = Math.min(1,Math.abs(offset));
+    const scale = 1 - side * .135;
+    frame.style.transform = 'translate3d(' + (offset * 99) + '%,0,0) rotateY(' + turn + 'deg) scale(' + scale + ')';
+    frame.style.opacity = String(1 - side * .24);
+  });
+}
+function label(index: number, animate: boolean) {
+  const changed = selected !== index;
+  selected = index;
+  const project = frames[index];
+  counter.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(size).padStart(2,'0');
+  find('[data-category]').textContent = project.dataset.field!;
+  title.textContent = project.dataset.name!;
+  title.href = project.href;
+  frames.forEach((frame,i) => {
+    if (i === index) frame.setAttribute('aria-current','true');
+    else frame.removeAttribute('aria-current');
+  });
+  if (changed && animate && moving()) {
+    const caption = find('.caption');
+    caption.getAnimations().forEach(a => a.cancel());
+    caption.animate([{opacity:.35,transform:'translateY(7px)'},{opacity:1,transform:'none'}], { duration: 225, easing: 'ease-out' });
+  }
+}
+function settle(target: number, animate = true, persist = true) {
+  cancelSettle();
+  aim = target;
+  label(wrap(aim),animate);
+  if (persist) save();
+  const start = position;
+  const startTurn = turn;
+  const distance = aim - start;
+  if (!animate || !moving() || Math.abs(distance) < .002) {
+    position = aim;
+    turn = 0;
+    draw();
+    return;
+  }
+  const time = performance.now();
+  const ms = limit(225 + Math.abs(distance) * 175,240,460);
+  function tick(now: number) {
+    const v = limit((now - time) / ms,0,1);
+    position = start + distance * (1 - (1 - v) ** 3.5);
+    turn = startTurn * (1 - v) ** 3;
+    draw();
+    settleFrame = v < 1 ? requestAnimationFrame(tick) : 0;
+  }
+  settleFrame = requestAnimationFrame(tick);
+}
+function advance(step: number, keyboard = false) {
+  if (drag) return;
+  const target = aim + step;
+  settle(target);
+  if (keyboard) frames[selected].focus({ preventScroll: true });
+}
+all('[data-step]').forEach(b => b.addEventListener('click',() => advance(Number(b.dataset.step))));
+reel.addEventListener('pointerdown',event => {
+  if (!event.isPrimary || event.button !== 0 || drag) return;
+  cancelSettle();
+  blockedClick = false;
+  const width = frames[0].offsetWidth * .99;
+  drag = {id:event.pointerId, x:event.clientX, y:event.clientY, origin:position, width,
+    lastX:event.clientX, time:event.timeStamp, velocity:0, active:false};
+});
+reel.addEventListener('pointermove',event => {
+  if (event.pointerId !== drag?.id) return;
+  const dx = event.clientX - drag.x;
+  if (!drag.active) {
+    if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(event.clientY - drag.y)) return;
+    reel.setPointerCapture(event.pointerId);
+    drag.active = blockedClick = true;
+    reel.dataset.dragging = '';
+  }
+  const elapsed = event.timeStamp - drag.time;
+  if (elapsed > 0) {
+    drag.velocity = (drag.lastX - event.clientX) / elapsed;
+    drag.time = event.timeStamp;
+    drag.lastX = event.clientX;
+  }
+  position = drag.origin - dx / drag.width;
+  turn = moving() ? limit((position - drag.origin)*16,-10,10) : 0;
+  draw();
+});
+function release(event: PointerEvent) {
+  // On touch, capture transfers from the link to the reel during the first move.
+  if (event.type === 'lostpointercapture' && event.target !== reel) return;
+  if (event.pointerId !== drag?.id) return;
+  const last = drag;
+  drag = null;
+  delete reel.dataset.dragging;
+  if (!last.active) {
+    if (Math.abs(aim - position) > .002) settle(aim,true,false);
+    return;
+  }
+  const fling = moving() && event.type === 'pointerup' && event.timeStamp - last.time < 85
+    ? limit(last.velocity * 145 / last.width,-.48,.48) : 0;
+  const delta = position - last.origin;
+  let end = Math.round(position + fling);
+  if (Math.abs(delta) > .18 && end === Math.round(last.origin)) end += Math.sign(delta);
+  settle(end);
+}
+for (const type of ['pointerup','pointercancel','lostpointercapture'] as const) {
+  reel.addEventListener(type, release);
+}
+reel.addEventListener('pointerleave',e => { if (!drag?.active) release(e); });
+reel.addEventListener('wheel',e => {
+  if (e.ctrlKey || drag) return;
+  const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+  if (!dx || (!e.shiftKey && Math.abs(dx) <= Math.abs(e.deltaY))) return;
+  e.preventDefault();
+  const gap = e.timeStamp - wheelTime;
+  wheelTime = e.timeStamp;
+  if (gap > 115 || e.deltaMode === 1) advance(Math.sign(dx));
+},{passive:false});
+reel.addEventListener('focusin',e => {
+  if (!(e.target instanceof HTMLAnchorElement)) return;
+  const index = frames.indexOf(e.target);
+  if (drag || index < 0 || index === selected || !e.target.matches(':focus-visible')) return;
+  settle(index, false);
+});
+
+
+reel.addEventListener('click', e => {
+  if (blockedClick && e.detail) e.preventDefault();
+  blockedClick = false;
+});
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    advance(e.key === 'ArrowLeft' ? -1 : 1, true);
+  }
+});
+document.addEventListener('motionchange', () => {
+  if (!moving()) settle(aim, false);
+});
+window.addEventListener('resize', () => {
+  if (drag && drag.width !== frames[0].offsetWidth * .99) {
+    drag = null;
+    delete reel.dataset.dragging;
+    settle(aim, false);
+  }
+});
+
+let initial = history.state?.selected;
+if (!Number.isInteger(initial)) {
+  initial = Math.max(0, frames.findIndex(frame => frame.href === document.referrer));
+}
+settle(initial, false);
+reel.dataset.ready = '';
+find('[data-hint]').textContent = finePointer.matches
+  ? 'Drag to browse, click to open' : 'Swipe to browse, tap to open';
