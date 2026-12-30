@@ -31,6 +31,7 @@ function point(e: MouseEvent) {
   y = limit((e.clientY - b.top) / b.height,0,1);
 }
 inspect.addEventListener('pointermove',e => {
+  if (document.querySelector('dialog[open]')) return;
   if (e.pointerType === 'touch' || !finePointer.matches || pinned || !moving()) return;
   point(e);
   showLens();
@@ -61,23 +62,13 @@ function switchDiagram(view?: string) {
   all('[data-view]').forEach(b => b.setAttribute('aria-pressed',String(b.dataset.view === chosen.dataset.picture)));
   pictures.forEach(img => { img.hidden = img !== chosen; });
   lens.style.backgroundImage = 'url("' + chosen.src + '")';
-  find('[data-note]').textContent = chosen.dataset.caption!;
-  const link = find<HTMLAnchorElement>('[data-original]');
-  link.href = chosen.src;
-  link.setAttribute('aria-label', 'Open full size ' + find('[data-view][aria-pressed=true]').textContent);
+  find('[data-open-image]').setAttribute('aria-label', 'View full size ' + chosen.dataset.label);
 }
 all('[data-view]').forEach(button => button.addEventListener('click',() => switchDiagram(button.dataset.view)));
 switchDiagram();
-function sync() {
-  if (!pinned) closeLens();
-  find('[data-instruction]').textContent = moving() && finePointer.matches
-    ? 'Point or click to magnify. Use the arrow keys to inspect labels.'
-    : 'Tap or click to magnify. Use the arrow keys to inspect labels.';
-}
-sync();
-document.addEventListener('motionchange', sync);
+document.addEventListener('motionchange', () => { if (!pinned) closeLens(); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !lens.hidden) {
+  if (e.key === 'Escape' && !lens.hidden && !document.querySelector('dialog[open]')) {
     e.preventDefault();
     closeLens();
   }

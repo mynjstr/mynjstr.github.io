@@ -26,7 +26,13 @@ test('all projects load locally with outside requests blocked', async ({ page, b
     await expect(page.locator('.code-link')).toHaveAttribute('href', sources[i]);
     await expect(page.locator('[data-replay],button[data-motion]')).toHaveCount(0);
 
-    expect(await page.locator('img').evaluateAll(images => images.every(img => img instanceof HTMLImageElement && img.naturalWidth > 0))).toBeTruthy();
+    await expect(page.locator('figcaption, .diagram-note')).toHaveCount(0);
+    const offset = await page.locator('.demonstration').evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return Math.abs(rect.left + rect.width/2 - document.documentElement.clientWidth/2);
+    });
+    expect(offset).toBeLessThan(1);
+    expect(await page.locator('img[src]').evaluateAll(images => images.every(img => img instanceof HTMLImageElement && img.naturalWidth > 0))).toBeTruthy();
   }
   expect(errors).toEqual([]);
 });
@@ -159,7 +165,15 @@ test('touch, small screens, reduced motion and keyboard magnifier', async ({ bro
     await page.locator('[data-view=' + key + ']').tap();
     const image = page.locator('.inspect img:visible');
     await expect(image).toHaveAttribute('data-picture', key);
-    await expect(page.locator('[data-original]')).toHaveJSProperty('href', new URL((await image.getAttribute('src'))!,baseURL).href);
+    await page.locator('[data-open-image]').tap();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.locator('[data-enlarged]')).toHaveJSProperty('src', new URL((await image.getAttribute('src'))!,baseURL).href);
+    await page.locator('[data-zoom]').tap();
+    await expect(page.locator('[data-zoom]')).toHaveText('Fit image');
+    expect(await page.locator('.viewer-stage').evaluate(el => el.scrollWidth > el.clientWidth)).toBe(true);
+    await page.locator('[data-close]').tap();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(image).toHaveAttribute('data-picture', key);
     expect(await image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThanOrEqual(1680);
     await page.locator('.inspect').tap();
     await expect(page.locator('.lens')).toBeVisible();
@@ -206,4 +220,57 @@ test('selecting a neighboring preview animates to a case and back to the same pr
   await expect(page.locator('[data-title]')).toHaveText('Enterprise Network Architecture');
   await expect(page.locator('html')).toHaveAttribute('data-arrived','true');
   expect(errors).toEqual([]);
+});
+
+test('full-size image closes in place with keyboard, browser history or the close button', async ({ page }) => {
+  await page.goto('/projects/codetunes/');
+  const full = page.getByRole('button',{ name:'View full size' });
+  await full.scrollIntoViewIfNeeded();
+  const top = await page.evaluate(() => window.scrollY);
+  const viewer = page.getByRole('dialog');
+  await full.click();
+  await expect(viewer).toBeVisible();
+  await expect(page.locator('[data-close]')).toBeFocused();
+  await expect(page.locator('[data-enlarged]')).toHaveAttribute('src', /codetunes-interface.png$/);
+  await page.keyboard.press('Escape');
+  await expect(viewer).not.toBeVisible();
+  await expect(page).toHaveURL(/projects\/codetunes\/$/);
+  await expect(full).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(top);
+  await page.locator('.application').click();
+  await expect(viewer).toBeVisible();
+  await page.goBack();
+  await expect(viewer).not.toBeVisible();
+  await expect(page).toHaveURL(/projects\/codetunes\/$/);
+  await page.goForward();
+  await expect(viewer).toBeVisible();
+  await page.locator('[data-close]').click();
+  await expect(viewer).not.toBeVisible();
+  await expect(page.locator('.photo-open')).toBeFocused();
+});
+
+test('a gallery selection stays centered and preserves the selected threshold', async ({ page }) => {
+  await page.setViewportSize({width:1920,height:990});
+  await page.goto('/');
+  await page.waitForSelector('[data-ready]');
+  await page.locator('.previous').click();
+  await page.locator('[data-threshold]').last().click();
+  await page.locator('[data-try]').click();
+  await expect(page.locator('h1')).toHaveText('Fragrance Ratings');
+  await expect(page.locator('[data-sample]')).toContainText('37 of 1,060');
+  for (const width of [1920, 1366, 768, 375, 320]) {
+    await page.setViewportSize({width,height:850});
+    const metrics = await page.locator('#preview').evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      const heading = document.querySelector('h1')!.getBoundingClientRect();
+      return {
+        center: Math.abs(rect.left + rect.width / 2 - document.documentElement.clientWidth / 2),
+        gap: rect.top - heading.bottom,
+        overflow: el.scrollWidth - el.clientWidth,
+      };
+    });
+    expect(metrics.center).toBeLessThan(1);
+    expect(metrics.gap).toBeGreaterThan(0);
+    expect(metrics.overflow).toBe(0);
+  }
 });

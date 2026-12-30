@@ -1,4 +1,4 @@
-/* Each demonstration sizes itself to the gallery frame or the case study column. */
+/* Each demonstration sizes itself to its gallery frame or project page. */
 #tiedra-folio .preview {
   --sun: #ffab70;
   --surface-ink: #191918;
@@ -13,7 +13,6 @@
   color: var(--ivory);
   isolation: isolate;
 }
-#tiedra-folio .demonstration .preview {min-height: 430px; padding-block: 48px}
 #tiedra-folio .preview noscript {padding: 25px}
 #tiedra-folio .pick {position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:pan-y pinch-zoom}
 #tiedra-folio .reel[data-held] .pick {cursor:grabbing}

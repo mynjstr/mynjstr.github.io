@@ -1,0 +1,16 @@
+<dialog class="image-viewer" aria-labelledby="image-label">
+  <header class="viewer-bar">
+    <h2 id="image-label"></h2>
+    <button type="button" data-zoom>Zoom in</button>
+    <button type="button" data-close>
+      Close
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18">
+        <path d="M3 3l12 12M15 3L3 15" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+    </button>
+  </header>
+  <div class="viewer-stage" tabindex="0" role="region" aria-label="Enlarged image">
+    <img data-enlarged alt=""/>
+  </div>
+</dialog>
+<script src="../scripts/viewer.ts"></script>

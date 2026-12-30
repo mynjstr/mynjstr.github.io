@@ -138,32 +138,14 @@
   color: var(--quiet);
   font-size: clamp(13px,1.2cqw,16px);
 }
-#tiedra-folio .spread {
-  display: grid;
-}
-#tiedra-folio :is(.paper,.evidence,.notes,.following) {color: #191916; background: var(--paper)}
-#tiedra-folio .paper {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 14px clamp(24px,3.6cqw,85px) clamp(44px,6.4cqw,108px);
-}
-#tiedra-folio .paper-nav {font-size: 15px; flex-wrap: wrap}
-#tiedra-folio .story {margin-top: auto; padding-top: 44px}
+#tiedra-folio :is(.evidence,.notes,.following) {color:#191916;background:var(--paper)}
 #tiedra-folio .folio {text-align: right; color: var(--pencil); margin-bottom: 14px}
-#tiedra-folio .story h1 {
-  font: 400 clamp(40px,6cqw,108px)/1.03 var(--display);
-  letter-spacing: -.055em;
-  text-align: right;
-  text-wrap: balance;
-}
-#tiedra-folio :is(.story .intro,.notes p) {
+#tiedra-folio .notes p {
   max-width: 45ch;
   font: 450 clamp(17px,1.84cqw,25px)/1.46 TiedraSans, sans-serif;
   letter-spacing: -.012em;
   color: var(--pencil);
 }
-#tiedra-folio .story .intro {margin-top: clamp(24px,3cqw,54px)}
 #tiedra-folio :is(.notes,.evidence) {padding: clamp(28px,5cqw,92px) var(--gutter)}
 #tiedra-folio .notes {display: grid; grid-template-columns: 1fr 2fr; gap: 14px 3cqw}
 #tiedra-folio .notes p {max-width: 58ch}
@@ -183,7 +165,6 @@
   pointer-events: none;
   background-repeat: no-repeat;
 }
-#tiedra-folio figcaption {color: var(--pencil); margin-top: 8px; font-size: 14px}
 #tiedra-folio .following {
   padding: 24px var(--gutter);
   border-top: 1px solid #c6c6be;
@@ -213,11 +194,6 @@
   #tiedra-folio .legend {grid-template-columns: 44px 1fr 44px; gap: 6px; padding-inline: 2cqw}
   #tiedra-folio .caption h2 {font-size: clamp(23px,5.6cqw,34px)}
   #tiedra-folio .caption p {letter-spacing: .08em; gap: 3px 10px}
-  #tiedra-folio .spread {grid-template-columns: 1fr; min-height: 0}
-  #tiedra-folio .paper {padding: 9px var(--gutter) 34px}
-  #tiedra-folio .story {padding-top: 36px}
-  #tiedra-folio .story h1 {font-size: 10.5cqw}
-  #tiedra-folio .story .intro {margin-top: 20px}
   #tiedra-folio .notes {grid-template-columns: 1fr}
   #tiedra-folio .colophon {padding-top: 0; font-size: 13px; gap: 8px}
 }
@@ -247,9 +223,9 @@ button:enabled, summary {cursor: pointer}
   html::view-transition-old(*),
   html::view-transition-new(*) {height: 100%; object-fit: cover}
   html::view-transition-group(root) {animation-duration: .22s}
-  html .spread .story > * {animation: rise .26s var(--ease) .04s backwards}
-  html .spread .story h1 {animation-delay: .08s}
-  html .spread .story .intro {animation-delay: .12s}
+  html .case-study .story > * {animation: rise .26s var(--ease) .04s backwards}
+  html .case-study .story h1 {animation-delay: .08s}
+  html .case-study .story .intro {animation-delay: .12s}
 }
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {animation: none !important}

@@ -20,7 +20,7 @@ window.addEventListener('pageshow', syncMotion);
 syncMotion();
 
 document.addEventListener('keydown', event => {
-  if (!event.defaultPrevented && event.key === 'Escape' && location.pathname !== '/') {
+  if (!event.defaultPrevented && !event.repeat && event.key === 'Escape' && location.pathname !== '/' && !document.querySelector('dialog[open]')) {
     location.assign('/');
   }
 });

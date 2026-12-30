@@ -1,0 +1,100 @@
+/* The gallery and project share a center line, including during navigation. */
+#tiedra-folio .case-study {
+  --measure: min(90%, 1080px);
+  background: var(--paper);
+  color: #191916;
+}
+#tiedra-folio .paper-nav {
+  padding: 12px var(--gutter);
+  font-size:clamp(15px,1.2cqw,18px);
+  gap:0 12px;
+  flex-wrap:wrap;
+}
+#tiedra-folio .story {
+  text-align:center;
+  margin:clamp(14px,1.5cqw,32px) auto clamp(24px,2.3cqw,40px);
+  width:min(92%,1320px);
+}
+#tiedra-folio .story .folio {text-align:center; margin:0 0 12px}
+#tiedra-folio .story h1 {
+  font:400 clamp(42px,6.2cqw,100px)/1.05 var(--display);
+  letter-spacing:-.055em;
+  text-wrap:balance;
+}
+#tiedra-folio .story .intro {
+  max-width:63ch;
+  margin:clamp(16px,1.6cqw,28px) auto 0;
+  color:var(--pencil);
+  font-size:clamp(17px,1.5cqw,23px);
+  line-height:1.42;
+  letter-spacing:-.012em;
+  text-wrap:balance;
+}
+#tiedra-folio .demonstration {
+  width:var(--measure);
+  max-width:clamp(760px,63cqw,1040px);
+  margin-inline:auto;
+}
+#tiedra-folio .demonstration .preview {
+  height:auto;
+  padding-block:clamp(28px,3cqw,55px);
+  min-height:clamp(365px,39svh,480px);
+}
+#tiedra-folio .demonstration .controls {width:min(87%,790px)}
+#tiedra-folio .demonstration .controls h2 {font-size:clamp(24px,4.5cqw,34px)}
+#tiedra-folio .stack {
+  display:flex; flex-wrap:wrap; gap:6px 1.25em; justify-content:center;
+  padding:0;list-style:none; width:var(--measure);
+  margin:20px auto 0; color:var(--pencil);
+  font-size:clamp(15px,1.2cqw,18px);
+}
+#tiedra-folio .stack li {white-space:nowrap}
+#tiedra-folio .case-study :is(.notes,.evidence) {
+  width:var(--measure);
+  margin-inline:auto;
+  padding:clamp(36px,4.6cqw,80px) 0;
+}
+#tiedra-folio .case-study .notes {grid-template-columns: minmax(0,1fr) minmax(0,1.7fr);gap:18px 5cqw}
+#tiedra-folio .case-study .notes p {font-size:clamp(18px,1.5cqw,23px)}
+#tiedra-folio .case-study :is(.notes,.evidence) h2 {font-size:clamp(31px,3.1cqw,48px); text-wrap:balance}
+#tiedra-folio .case-study .evidence {padding-top:0}
+#tiedra-folio .case-study .photo-open {width:100%;display:block}
+#tiedra-folio .case-study .photo-open:enabled {cursor:zoom-in}
+#tiedra-folio .evidence :is(.application,.static-view img) {width:100%;height:auto;display:block}
+#tiedra-folio .inspect-tools {display:flex;justify-content:end;margin-top:4px}
+#tiedra-folio .image-viewer {
+  position:fixed;inset:0; padding:0; margin:0; border:0;
+  width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+  color:var(--ivory);background:var(--ink);overscroll-behavior:contain;
+}
+#tiedra-folio .image-viewer[open] {display:grid;grid-template-rows:auto minmax(0,1fr)}
+#tiedra-folio .image-viewer::backdrop {background:var(--ink)}
+html:has(.image-viewer[open]) {overflow:hidden}
+#tiedra-folio .viewer-bar {
+  padding:max(8px,env(safe-area-inset-top)) clamp(12px,3vw,50px) 8px;
+  display:flex;align-items:center;gap:clamp(12px,2.7vw,48px);
+}
+#tiedra-folio .viewer-bar h2 {font-size:clamp(16px,1.6vw,23px);font-weight:550;margin-right:auto}
+#tiedra-folio .viewer-bar button {font-size:clamp(15px,1.4vw,19px);font-weight:550}
+#tiedra-folio .viewer-bar [data-zoom] {color:var(--ember)}
+#tiedra-folio .viewer-stage {display:flex;overflow:auto;overscroll-behavior:contain;outline-offset:-3px;touch-action:pan-x pan-y pinch-zoom}
+#tiedra-folio .viewer-stage img {display:block;flex:none;margin:auto;height:auto;cursor:zoom-in}
+#tiedra-folio .image-viewer[data-zoomed=true] img {cursor:zoom-out}
+@media (hover:hover) and (pointer:fine) {
+  #tiedra-folio .viewer-bar button:hover {text-decoration:underline;text-underline-offset:4px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #tiedra-folio .image-viewer[open] .viewer-stage {animation:appear .16s ease-out}
+}
+@keyframes appear {from {opacity:0}}
+@container (max-width:720px) {
+  #tiedra-folio .paper-nav {font-size:14px;padding-block:6px}
+  #tiedra-folio .story {width:91%}
+  #tiedra-folio .story h1 {font-size:clamp(36px,10cqw,66px)}
+  #tiedra-folio .story .intro {text-wrap:pretty}
+  #tiedra-folio .demonstration .preview {min-height:340px}
+  #tiedra-folio .demonstration .controls {width:90%}
+  #tiedra-folio .case-study .notes {grid-template-columns:1fr}
+  #tiedra-folio .stack {margin-top:14px;gap:4px 14px}
+  #tiedra-folio .evidence-head {gap:6px 14px}
+}

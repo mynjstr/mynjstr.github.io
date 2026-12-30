@@ -11,4 +11,4 @@ noteTitle: "Testing the decision"
 
 I tested five saved prompts in separate conversations to keep details from carrying over. The sample helped me check when the bot should ask a question, look up an answer or file a report. A larger test would need new phrasings and a baseline.
 
-The interactive example replays the decision after the chatbot has identified a bug. Try deselecting a detail to see which question comes next. The draft stays in your browser.
+I required a symptom, the action that triggered it and the customer’s device or browser before the bot could draft a report.

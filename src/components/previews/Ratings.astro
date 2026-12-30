@@ -1,7 +1,9 @@
 ---
+interface Props { detail?: boolean }
+const { detail } = Astro.props;
 import { samples as results } from '../../samples';
 ---
-<h2>Fragrance ratings</h2>
+<h2>{detail ? 'Brand rankings' : 'Fragrance ratings'}</h2>
 <p class="guide">Choose the minimum number of fragrances per brand.</p>
 <div class="thresholds" role="group" aria-label="Minimum fragrances per brand">
   {results.map((row,i) => <button data-threshold={JSON.stringify(row)} aria-pressed={i===0}>

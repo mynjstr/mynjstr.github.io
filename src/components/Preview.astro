@@ -26,5 +26,5 @@ if (!Preview) throw new Error('Add a preview component for ' + id);
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M4 18 18 4M4 4h14v14" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
   </a>}
   {!detail && <SidePreview id={id} />}
-  <div class="controls"><Preview /></div>
+  <div class="controls"><Preview detail={detail} /></div>
 </section>

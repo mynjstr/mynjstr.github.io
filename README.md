@@ -44,7 +44,7 @@ The deployed site is static. Images and fonts are served from the same origin. T
 | `tests/` | Browser tests and local preview setup |
 | `docs/` | Generated GitHub Pages output |
 
-Each project filename becomes its URL. Both the home gallery and the next-project link use the same collection. Ordinary links and the project index work without JavaScript. Visitors can use the arrow keys to browse, Enter to open a project and Escape to return. The site follows the operating system’s reduced-motion preference, including changes during a demonstration.
+Each project filename becomes its URL. Both the home gallery and the next-project link use the same collection. Ordinary links and the project index work without JavaScript. Visitors can use the arrow keys to browse, Enter to open a project and Escape to return. The site follows the operating system’s reduced-motion preference, including changes during a demonstration. Project pages keep the selected demo centered below the title. CodeTunes and the network project share a full-size image viewer with zoom, keyboard controls, focus restoration and browser history support.
 
 ## Local development
 
