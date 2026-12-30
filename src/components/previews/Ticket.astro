@@ -1,0 +1,32 @@
+---
+const details = [
+  ['Symptom','The upload freezes.', 'What went wrong?'],
+  ['Action','I clicked “Upload PDF”.', 'What did you do just before it happened?'],
+  ['Environment','I’m using Chrome on Windows.', 'Which device or browser were you using?'],
+];
+---
+<h2>Bug report</h2>
+<p class="guide">Change the details in this sample support conversation.</p>
+<div class="report" role="group" aria-label="Customer details">
+  {details.map(([label, line, question], i) => (
+    <label>
+      <input type="checkbox" checked={i < 2} data-question={question}/>
+      <span>{line}</span><small>{label}</small>
+    </label>
+  ))}
+</div>
+<p class="feedback" data-state>2 of 3 details · Support asks</p>
+<output class="reply" data-reply>Which device or browser were you using?</output>
+<script>
+  import { all, find } from '../../scripts/controls';
+  import { rememberInputs } from '../../scripts/demoState';
+  const fields = all<HTMLInputElement>('[data-question]');
+  function reply() {
+    const missing = fields.filter(field => !field.checked);
+    find('[data-state]').textContent = missing.length
+      ? (fields.length - missing.length) + ' of 3 details · Support asks'
+      : '3 of 3 details · Draft prepared';
+    find('[data-reply]').textContent = missing[0]?.dataset.question ?? 'Ready for review. All three details are present.';
+  }
+  rememberInputs('ticket', fields, reply);
+</script>

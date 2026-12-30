@@ -1,0 +1,179 @@
+/* Each demonstration sizes itself to the gallery frame or the case study column. */
+#tiedra-folio .preview {
+  --sun: #ffab70;
+  --haze: #7c3626;
+  --surface-ink: #1a1313;
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  height: 100%;
+  width: 100%;
+  background: radial-gradient(ellipse 95% 145% at 105% 112%,var(--haze),transparent 79%),var(--surface-ink);
+  color: #fff6ed;
+  isolation: isolate;
+}
+#tiedra-folio .demonstration .preview {min-height: 430px; padding-block: 48px}
+#tiedra-folio .preview noscript {padding: 25px}
+#tiedra-folio .pick {position:absolute; inset:0; width:100%; height:100%; cursor:grab; touch-action:pan-y pinch-zoom}
+#tiedra-folio .reel[data-held] .pick {cursor:grabbing}
+#tiedra-folio .preview .expand {position:absolute; top:5px; right:5px; width:44px; justify-content:center; color:var(--sun); z-index:1}
+#tiedra-folio .controls {
+  width: min(89%,710px);
+  font-size: clamp(15px,2.6cqw,18px);
+  line-height: 1.32;
+  min-width:0;
+}
+#tiedra-folio .controls h2 {
+  display:flex;
+  align-items:center;
+  font-size:clamp(23px,5.6cqw,40px);
+  font-weight:690;
+  line-height:1.08;
+  letter-spacing:-.025em;
+  gap: .3em;
+  margin:0 0 8px;
+}
+#tiedra-folio .controls :is(.guide,.feedback) {color:#ebdcd3; text-wrap:pretty}
+#tiedra-folio .controls :is(.feedback,small) {font-size:clamp(14px,2.4cqw,16px)}
+#tiedra-folio .controls .feedback {margin-top:11px}
+#tiedra-folio :is(.choices,.actions) {display:flex; gap:clamp(12px,4cqw,28px); align-items:center}
+#tiedra-folio .choices {margin:5px 0 8px}
+#tiedra-folio .choices button {position:relative; min-width:44px; justify-content:center; color:#efd8c8}
+#tiedra-folio .choices button[aria-pressed=true] {color:var(--sun)}
+#tiedra-folio .choices button::after {
+  content:""; position:absolute; bottom:4px; left:0; right:0; height:2px;
+  background:var(--sun); transform:scaleX(0);
+}
+#tiedra-folio .choices button[aria-pressed=true]::after {transform:scaleX(1)}
+#tiedra-folio .actions {font-size:clamp(14px,2.5cqw,17px); font-weight:580}
+#tiedra-folio .actions :is(button,a) {justify-content:center; min-width:44px}
+#tiedra-folio .actions button:first-child {background:var(--sun); color:#1c0e08; padding:0 clamp(9px,3.3cqw,24px)}
+#tiedra-folio .actions button:first-child:focus-visible {outline-color:white}
+#tiedra-folio .actions button:disabled {opacity:.55}
+#tiedra-folio .reading {display:block; font:400 clamp(30px,7.25cqw,54px)/1.08 var(--display); letter-spacing:-.045em; margin-top:16px}
+#tiedra-folio .field {display:flex; justify-content:space-between; align-items:baseline; margin-top:14px}
+#tiedra-folio .field span {font-size:1.25em; font-variant-numeric:tabular-nums; color:var(--sun)}
+#tiedra-folio .controls input {accent-color:var(--sun); cursor:pointer; margin:0}
+#tiedra-folio .controls [type=range] {display:block; height:44px; width:100%}
+#tiedra-folio .controls [type=checkbox] {height:18px; width:18px; flex-shrink:0}
+#tiedra-folio :is(.service,.report label) {display:flex; gap:10px; align-items:center; min-height:44px; cursor:pointer}
+#tiedra-folio .report {margin-block:14px; border-top:1px solid #ffffff42}
+#tiedra-folio .report label {border-bottom:1px solid #ffffff42}
+#tiedra-folio .report small {margin-left:auto; color:var(--sun)}
+#tiedra-folio .reply {display:block; font-size:1.32em; font-weight:550; color:var(--sun); margin-top:6px; min-height:2.65em}
+
+#tiedra-folio [data-demo=codetunes] {
+  --sun:#ff9858;
+  background:radial-gradient(ellipse 83% 78% at 80% 101%, #a14420 0%, #592618 42%, transparent 100%),
+             linear-gradient(123deg,#171414 16%, #281a16 70%, #45231c 100%);
+}
+#tiedra-folio .records {
+  display:flex;
+  --disc:min(14.25cqw,112px);
+  --gap:min(4cqw,30px);
+  align-items:center;
+  justify-content:center;
+  list-style:none;
+  margin:0;
+  padding:0;
+  height:clamp(112px,21cqw,148px);
+  gap:var(--gap);
+}
+#tiedra-folio .records li {position:relative}
+#tiedra-folio .records li + li::before {
+  content:""; position:absolute; right:100%; top:50%; width:var(--gap); height:10px;
+  transform:translateY(-50%); background:#fab780;
+  clip-path:polygon(0 43%,72% 43%,72% 0,100% 50%,72% 100%,72% 57%,0 57%);
+}
+#tiedra-folio .records .disc {
+  position:relative;
+  width:var(--disc); height:var(--disc); min-height:0;
+  display:grid; place-items:center; border-radius:50%;
+  background:#0c0909;
+  border:1px solid #ba82665e;
+  box-shadow:0 9px 14px #09060761, inset 0 0 0 2px #090807;
+}
+#tiedra-folio .records .disc::before {
+  content:""; position:absolute; inset:3%; border-radius:inherit;
+  background:repeating-radial-gradient(circle at center, #18141955 0 1px, #e7e6e018 1.1px 1.45px,transparent 1.6px 2.4px),
+             conic-gradient(from -25deg,#0c0c0d 0deg, #453b3b 31deg, #1c1b1b 59deg, #080708 82deg, #141313 138deg,
+                 #61544c 165deg,#121011 193deg,#070707 246deg,#51403a 312deg,#0c0c0d 360deg);
+}
+#tiedra-folio .records .disc span {
+  z-index:1; display:grid; place-items:center; width:43%; aspect-ratio:1; border-radius:50%;
+  font-size:clamp(11px,3.1cqw,23px); font-weight:750; letter-spacing:-.02em; line-height:1;
+  background:var(--label); color:#24140f;
+}
+#tiedra-folio .records .disc[aria-pressed=true] {
+  transform:translateY(-7px);
+  border-color:var(--sun);
+  box-shadow:0 0 0 2px #14110f,0 0 0 4px var(--sun),0 12px 24px #210d08bf;
+}
+#tiedra-folio .records .disc:focus-visible {outline-offset:6px}
+#tiedra-folio [data-demo=network] {--haze:#633325; --surface-ink:#15181b}
+#tiedra-folio .pathway {display:block; width:100%; max-height:135px; margin:10px auto}
+#tiedra-folio .pathway [data-packet] {filter:drop-shadow(0 0 6px #ff8851)}
+#tiedra-folio .preview:has([data-route-state=restored][aria-pressed=true]) .backhaul {stroke:#ffcfa6}
+#tiedra-folio [data-demo=fragrance-ratings] {--haze:#843d39; --surface-ink:#26191e; --sun:#ffb592}
+#tiedra-folio .thresholds {display:flex; gap:3cqw; align-items:end; margin-top:16px}
+#tiedra-folio .thresholds button {display:grid; gap:0; flex:1; height:142px; grid-template-rows:108px 34px; align-items:end; justify-items:center}
+#tiedra-folio .thresholds .column {
+  width:100%; height:var(--value);
+  background:linear-gradient(0deg,#a65337,#ffb48c); opacity:.55;
+  transform-origin:bottom;
+}
+#tiedra-folio .thresholds button[aria-pressed=true] {font-weight:750; color:var(--sun)}
+#tiedra-folio .thresholds button[aria-pressed=true] .column {opacity:1; background:var(--sun)}
+#tiedra-folio [data-demo=novamart] {--haze:#884632; --surface-ink:#211920}
+#tiedra-folio [data-demo=chatbot-evaluation] {--haze:#64413a; --surface-ink:#1c191e}
+#tiedra-folio [data-demo=customer-support] {--haze:#81422a; --surface-ink:#191617}
+
+@container (max-width:480px) {
+  #tiedra-folio .controls {width:90%}
+  #tiedra-folio .controls h2 {margin-right:32px}
+  #tiedra-folio .controls .report small {display:none}
+  #tiedra-folio .actions {gap:3cqw}
+  #tiedra-folio .records {--disc:15.4cqw; --gap:3cqw}
+  #tiedra-folio .records:not(:has(li:nth-child(5))) {--disc:19cqw}
+  #tiedra-folio .preview .expand {top:0;right:0}
+  #tiedra-folio .pathway {margin-block:28px}
+  #tiedra-folio .thresholds {gap:2cqw}
+  #tiedra-folio .thresholds button {height:120px;grid-template-rows:86px 34px}
+}
+@container (max-width:310px) {
+  #tiedra-folio .actions {font-size:13px; gap:6px}
+  #tiedra-folio .actions button:first-child {padding-inline:7px}
+  #tiedra-folio .controls h2 {font-size:22px}
+}
+@media (hover:hover) and (pointer:fine) {
+  #tiedra-folio[data-motion-state=on] .records .disc:enabled:hover::before {transform:rotate(100deg)}
+  #tiedra-folio .controls :is(.choices button,.actions :not(:first-child):enabled,.actions a):hover {text-decoration:underline; text-underline-offset:4px}
+  #tiedra-folio .actions button:first-child:enabled:hover {background:#ffca96}
+  #tiedra-folio .preview .expand:hover {color:white}
+  #tiedra-folio .thresholds button:hover .column {opacity:1}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #tiedra-folio[data-motion-state=on] .disc::before {transition:transform .66s var(--ease)}
+  #tiedra-folio[data-motion-state=on] .disc {transition:transform .23s var(--ease),box-shadow .23s var(--ease)}
+  #tiedra-folio[data-motion-state=on] .column, #tiedra-folio[data-motion-state=on] .choices button::after {transition:opacity .28s,transform .3s var(--ease)}
+}
+
+/* The visible edge of a neighboring project shows its diagram, without partial lines of text. */
+#tiedra-folio .glimpse {
+  position:absolute; width:47%; height:85%; top:7.5%; color:#ffaf73; opacity:0;
+  display:grid; place-items:center; pointer-events:none;
+}
+#tiedra-folio .glimpse svg {display:block; width:94%; height:100%; position:absolute}
+#tiedra-folio [data-side=left] .glimpse {right:0}
+#tiedra-folio [data-side=right] .glimpse {left:0}
+#tiedra-folio .frame:not([aria-current]) .glimpse {opacity:1}
+#tiedra-folio .frame[aria-current] .controls h2 {cursor:pointer}
+#tiedra-folio .frame:not([aria-current]) :is(.controls,.expand) {opacity:0}
+#tiedra-folio[data-motion-state=on] .frame :is(.glimpse,.controls,.expand) {transition:opacity .22s ease}
+#tiedra-folio[data-motion-state=on] .records .disc:enabled:active::before {animation:revolve 1.15s linear infinite}
+@keyframes revolve {to {rotate:360deg}}
+@container site (max-width:720px) {
+  #tiedra-folio .glimpse {width:54%}
+}

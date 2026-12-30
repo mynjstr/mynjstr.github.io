@@ -1,0 +1,27 @@
+<h2>Loyalty quote</h2>
+<p class="guide">Sample order · $150.00 with a 10% Gold discount.</p>
+<label class="field" for="points">Points available <span data-balance>4,250</span></label>
+<input id="points" type="range" min="0" max="10000" step="250" value="4250" />
+<label class="service"><input type="checkbox" data-online checked /> Redemption service available</label>
+<output class="reading" data-price for="points">$99.00</output>
+<p class="feedback" data-savings>4,000 points applied. $11.00 Gold savings. 250 points left.</p>
+<script>
+  import { find } from '../../scripts/controls';
+  import { rememberInputs } from '../../scripts/demoState';
+  const points = find<HTMLInputElement>('#points');
+  const online = find<HTMLInputElement>('[data-online]');
+  const money = (cents:number) => '$' + (cents / 100).toFixed(2);
+  const count = (n:number) => n.toLocaleString('en-US');
+  function quote() {
+    const balance = points.valueAsNumber;
+    const order = 15000;
+    const used = online.checked ? Math.min(Math.floor(balance / 500) * 500, order / 2) : 0;
+    const savings = (order - used) / 10;
+    find('[data-balance]').textContent = count(balance);
+    find('[data-price]').textContent = money(order - used - savings) + (online.checked ? '' : ' estimate');
+    find('[data-savings]').textContent = online.checked
+      ? count(used) + ' points applied. ' + money(savings) + ' Gold savings. ' + count(balance - used) + ' points left.'
+      : 'Gold discount only. All ' + count(balance) + ' points remain available.';
+  }
+  rememberInputs('quote', [points, online], quote);
+</script>

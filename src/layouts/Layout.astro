@@ -1,6 +1,7 @@
 ---
 import '../styles/portfolio.css';
-interface Props { title: string; description: string; page: 'work' | 'about' | 'case' }
+import '../styles/editorial.css';
+interface Props { title: string; description: string; page: 'work' | 'about' | 'case' | 'experience' }
 const { title, description, page } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -10,6 +11,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b0b0a" />
+  <style is:inline>@view-transition {navigation: auto}</style>
   <title>{title} | Jester Carl C. Tiedra</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={url} />
@@ -17,6 +19,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-sans-3.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bodoni-moda.woff2" crossorigin />
   <script is:inline>
+    // Some navigations (like an immediate resize) can cancel the incoming transition.
+    window.addEventListener('pagereveal', event => { event.viewTransition?.ready.catch(() => {}); });
     try {
       if (localStorage.getItem('motion') === 'off') document.documentElement.dataset.motion = 'off';
     } catch {}
@@ -32,16 +36,21 @@ const url = new URL(Astro.url.pathname, Astro.site);
         <circle cx="54" cy="31" r="3.4" fill="var(--ember)"/>
       </svg>
     </a>
-    <nav aria-label="Portfolio">
-      <a href="/" class="cursor-interaction" aria-current={page === "work" ? "page" : undefined}>Work</a>
-      <a href="/about/" class="cursor-interaction" aria-current={page === "about" ? "page" : undefined}>About</a>
-      <a href="https://github.com/mynjstr" target="_blank" rel="noopener noreferrer" class="cursor-interaction">GitHub <span aria-hidden="true">↗</span></a>
+    <nav aria-label="Main">
+      <a href="/" aria-current={page === 'work' ? 'page' : undefined}>Projects</a>
+      <a href="/experience/" aria-current={page === 'experience' ? 'page' : undefined}>Experience</a>
+      <a href="/about/" aria-current={page === 'about' ? 'page' : undefined}>About</a>
+      <a href="/about/#contact">Contact</a>
     </nav>
   </header>
   <slot />
   <footer class="colophon">
-    <span data-hint>{page === "work" ? "Drag to browse, click to open" : "Jester Carl C. Tiedra"}</span>
-    <button data-motion hidden type="button" class="cursor-interaction" aria-pressed="true" aria-label="Motion">
+    <span data-hint>{page === "work" ? "Choose a project" : "Jester Carl C. Tiedra"}</span>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/jester-carl-tiedra-182366250/">LinkedIn ↗</a>
+      <a href="https://github.com/mynjstr">GitHub ↗</a>
+    </div>
+    <button data-motion hidden type="button" aria-pressed="true" aria-label="Motion">
       <svg aria-hidden="true" width="17" height="16" viewBox="0 0 17 16"><path d="M1 6v4M6 2v12M11 4v8M16 6v4"/></svg>
       <span>Motion on</span>
     </button>

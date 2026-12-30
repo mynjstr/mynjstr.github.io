@@ -1,0 +1,30 @@
+---
+import { samples as results } from '../../samples';
+---
+<h2>Fragrance ratings</h2>
+<p class="guide">Choose the minimum number of fragrances per brand.</p>
+<div class="thresholds" role="group" aria-label="Minimum fragrances per brand">
+  {results.map((row,i) => <button data-threshold={JSON.stringify(row)} aria-pressed={i===0}>
+    <span class="column" style={`--value:${100*row.brands/775}%`} aria-hidden="true"></span>
+    {row.minimum}
+  </button>)}
+</div>
+
+<output class="reading" data-sample>775 of 1,060 brands</output>
+<p class="feedback" data-rating aria-live="polite">23,464 fragrances remain. The leader averages 4.465 out of 5 across 8 fragrances.</p>
+<script>
+  import { all, find } from '../../scripts/controls';
+  import { remember, restore } from '../../scripts/demoState';
+  const buttons = all('[data-threshold]');
+  function select(button:HTMLElement) {
+    remember('ratings', buttons.indexOf(button));
+    buttons.forEach(b => b.setAttribute('aria-pressed',String(b === button)));
+    const row = JSON.parse(button.dataset.threshold!);
+    find('[data-sample]').textContent = row.brands + ' of 1,060 brands';
+    find('[data-rating]').textContent = row.entries.toLocaleString('en-US') + ' fragrances remain. The leader averages ' + row.average.toFixed(3) + ' out of 5 across ' + row.size + ' fragrances.';
+  }
+  buttons.forEach(button => button.addEventListener('click',()=>select(button)));
+  function read() { select(buttons[restore('ratings', 0)] ?? buttons[0]); }
+  read();
+  window.addEventListener('pageshow', read);
+</script>

@@ -1,0 +1,37 @@
+<h2>Return window</h2>
+<p class="guide">Sample order · Choose the customer’s membership.</p>
+<div class="choices" role="group" aria-label="Membership">
+  <button data-days="14" aria-pressed="true">Basic</button>
+  <button data-days="30" aria-pressed="false">Plus</button>
+  <button data-days="" aria-pressed="false">Unknown</button>
+</div>
+<label class="field" for="age">Order age <span data-days-old>21 days</span></label>
+<input id="age" type="range" min="1" max="45" value="21" />
+<output class="reading" data-decision for="age">Window closed</output>
+<p class="feedback" data-policy>Basic members have 14 days to request a return.</p>
+<script>
+  import { all, find } from '../../scripts/controls';
+  import { remember, restore, rememberInputs } from '../../scripts/demoState';
+  const age = find<HTMLInputElement>('#age');
+  const tiers = all('[data-days]');
+  function decide() {
+    const current = find('[data-days][aria-pressed="true"]');
+    const limit = Number(current.dataset.days);
+    const days = age.valueAsNumber;
+    find('[data-days-old]').textContent = days + (days === 1 ? ' day' : ' days');
+    find('[data-decision]').textContent = !limit ? 'Manual review'
+      : days <= limit ? 'Within window' : 'Window closed';
+    find('[data-policy]').textContent = limit
+      ? current.textContent + ' members have ' + limit + ' days to request a return.'
+      : 'A support specialist must confirm the membership tier.';
+  }
+  for (const button of tiers) button.addEventListener('click', () => {
+    remember('tier', tiers.indexOf(button));
+    tiers.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    decide();
+  });
+  function read() { (tiers[restore('tier', 0)] ?? tiers[0]).click(); }
+  read();
+  window.addEventListener('pageshow', read);
+  rememberInputs('age', [age], decide);
+</script>

@@ -1,6 +1,6 @@
 import { find, media, moving } from './controls';
 
-// A browser may skip the shared image transition when the viewport changes.
+// A browser may skip the shared preview transition when the viewport changes.
 // Navigation still completes normally in that case.
 window.addEventListener('pageswap', event => {
   if ('viewTransition' in event) {

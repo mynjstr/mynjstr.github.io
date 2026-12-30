@@ -1,12 +1,9 @@
 ---
-order: 3
+order: 6
 title: "Fragrance Ratings"
 field: "Data analysis"
-meta: "Python, statistical analysis"
-cover: "horizon.webp"
-width: 1050
-height: 700
-focal: 50
+meta: "Data analysis"
+stack: ["Python","CSV","Decimal","unittest"]
 summary: "How many fragrances should a brand have before it can top a ranking? I tested how that choice changed the results across 24,063 fragrances from 1,060 brands."
 noteTitle: "A different leader"
 ---

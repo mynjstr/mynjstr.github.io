@@ -1,0 +1,30 @@
+---
+import SidePreview from './SidePreview.astro';
+import Records from './previews/Records.astro';
+import Network from './previews/Network.astro';
+import Ratings from './previews/Ratings.astro';
+import ReturnWindow from './previews/ReturnWindow.astro';
+import Ticket from './previews/Ticket.astro';
+import Pricing from './previews/Pricing.astro';
+
+interface Props { id: string; detail?: boolean }
+const { id, detail = false } = Astro.props;
+const previews: Record<string, typeof Records> = {
+  codetunes: Records,
+  network: Network,
+  'fragrance-ratings': Ratings,
+  novamart: ReturnWindow,
+  'chatbot-evaluation': Ticket,
+  'customer-support': Pricing,
+};
+const Preview = previews[id];
+if (!Preview) throw new Error('Add a preview component for ' + id);
+---
+<section class="preview" id={detail ? "preview" : undefined} data-demo={id} style={`--surface: demo-${id}`} aria-label="Interactive example">
+  <noscript><style>#tiedra-folio .controls { display:none }</style>Enable JavaScript to try this example.</noscript>
+  {!detail && <a class="expand" href={`/projects/${id}/`} aria-label="Open project page">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M4 18 18 4M4 4h14v14" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+  </a>}
+  {!detail && <SidePreview id={id} />}
+  <div class="controls"><Preview /></div>
+</section>

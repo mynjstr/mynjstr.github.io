@@ -1,0 +1,61 @@
+<h2>Trace a packet</h2>
+<p class="guide">Replay the HR workstation’s ping to the simulated ISP server.</p>
+<div class="choices" role="group" aria-label="Return route">
+  <button data-route-state="missing" aria-pressed="true">Before repair</button>
+  <button data-route-state="restored" aria-pressed="false">After repair</button>
+</div>
+<svg class="pathway" viewBox="0 0 400 86" role="img" aria-label="Simplified path from HR through the core, edge and ISP routers to the server">
+  <path d="M26 32H374" stroke="#f59c63" stroke-width="2" />
+  <path d="M374 32Q330 -22 287 32" fill="none" stroke="#ffcfa6" stroke-dasharray="4 4"/>
+  <path class="backhaul" d="M287 32Q243 -22 200 32Q156 -22 113 32Q69 -22 26 32" fill="none" stroke-dasharray="4 4"/>
+  {['HR','Core','Edge','ISP','Server'].map((label, i) => (
+    <g transform={`translate(${26+i*87} 32)`}>
+      <circle r="15" fill="none" stroke="#eda375" stroke-opacity=".5" />
+      <circle r="7" fill="#191613" stroke="#dacdbb" stroke-width="2" />
+      <text y="37" text-anchor="middle" fill="currentColor" font-size="17">{label}</text>
+    </g>
+  ))}
+  <circle data-packet cx="26" cy="32" r="8" fill="#f5865d"/>
+</svg>
+<div class="actions"><button data-ping>Send ping</button><a href={Astro.url.pathname === "/" ? "/projects/network/#topology" : "#topology"}>Inspect topology ↓</a></div>
+<p class="feedback" data-result aria-live="polite">The ISP router has no route back to HR.</p>
+<script>
+  import { all, find, moving } from '../../scripts/controls';
+  import { remember, restore } from '../../scripts/demoState';
+  const packet = document.querySelector<SVGCircleElement>('[data-packet]')!;
+  const feedback = find('[data-result]');
+  let repaired = false;
+  let active: Animation | undefined;
+  function position(x: number) {
+    active = undefined;
+    packet.getAnimations().forEach(a => a.cancel());
+    packet.style.transform = 'translateX(' + x + 'px)';
+  }
+  all('[data-route-state]').forEach(button => button.addEventListener('click', () => {
+    repaired = button.dataset.routeState === 'restored';
+    remember('network', repaired);
+    all('[data-route-state]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    position(0);
+    feedback.textContent = repaired ? 'The return route now points to the office router.' : 'The ISP router has no route back to HR.';
+  }));
+  function read() {
+    const state = restore('network', false);
+    if (state !== repaired) find(state ? '[data-route-state=restored]' : '[data-route-state=missing]').click();
+  }
+  read();
+  window.addEventListener('pageshow', read);
+  find('[data-ping]').addEventListener('click', () => {
+    const end = repaired ? 0 : 261;
+    position(end);
+    const result = repaired ? 'Reply received. The packet made the round trip.' : 'Timeout. The reply stopped at the ISP router.';
+    if (!moving()) { feedback.textContent = result; return; }
+    feedback.textContent = 'Sending a test packet…';
+    const animation = packet.animate([
+      {transform:'translateX(0)'}, {transform:'translateX(348px)',offset:repaired ? .5 : .8},
+      {transform:'translateX(' + end + 'px)'}
+    ], {duration:repaired ? 1650 : 1050});
+    active = animation;
+    animation.onfinish = () => {feedback.textContent = result;};
+    animation.oncancel = () => {if (active === animation && !moving()) feedback.textContent = result;};
+  });
+</script>

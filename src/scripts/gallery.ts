@@ -1,7 +1,7 @@
 import { find, all, limit, finePointer, moving } from './controls';
 
 const reel = find('[data-reel]');
-const frames = all<HTMLAnchorElement>('.frame');
+const frames = all('.frame');
 const size = frames.length;
 const title = find<HTMLAnchorElement>('[data-title]');
 const counter = find('[data-count]');
@@ -25,6 +25,8 @@ function draw() {
   frames.forEach((frame,i) => {
     const offset = wrap(i - position + size / 2) - size / 2;
     const side = Math.min(1,Math.abs(offset));
+    const edge = offset < 0 ? 'left' : 'right';
+    if (frame.dataset.side !== edge) frame.dataset.side = edge;
     const scale = 1 - side * .135;
     frame.style.transform = 'translate3d(' + (offset * 99) + '%,0,0) rotateY(' + turn + 'deg) scale(' + scale + ')';
     frame.style.opacity = String(1 - side * .24);
@@ -37,9 +39,15 @@ function label(index: number, animate: boolean) {
   counter.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(size).padStart(2,'0');
   find('[data-category]').textContent = project.dataset.field!;
   title.textContent = project.dataset.name!;
-  title.href = project.href;
+  title.href = project.dataset.href!;
+  const action = find<HTMLAnchorElement>('[data-try]');
+  action.href = title.href;
+  action.setAttribute('aria-label', 'View project ' + project.dataset.name);
   frames.forEach((frame,i) => {
-    if (i === index) frame.setAttribute('aria-current','true');
+    const active = i === index;
+    frame.querySelector<HTMLElement>('.preview')!.inert = !active;
+    frame.querySelector<HTMLButtonElement>('.pick')!.hidden = active;
+    if (active) frame.setAttribute('aria-current','true');
     else frame.removeAttribute('aria-current');
   });
   if (changed && animate && moving()) {
@@ -77,14 +85,26 @@ function advance(step: number, keyboard = false) {
   if (drag) return;
   const target = aim + step;
   settle(target);
-  if (keyboard) frames[selected].focus({ preventScroll: true });
+  if (keyboard) title.focus({ preventScroll: true });
 }
+frames.forEach((frame,i) => {
+  frame.querySelector('.preview')!.addEventListener('click', event => {
+    if (!(event.target instanceof Element) || event.target.closest('a, button, label, input, select, .records, .thresholds')) return;
+    if (i === selected) location.assign(frame.dataset.href!);
+  });
+  frame.querySelector('.pick')!.addEventListener('click', () => {
+    const offset = wrap(i - selected + size / 2) - size / 2;
+    settle(aim + offset);
+  });
+});
 all('[data-step]').forEach(b => b.addEventListener('click',() => advance(Number(b.dataset.step))));
 reel.addEventListener('pointerdown',event => {
   if (!event.isPrimary || event.button !== 0 || drag) return;
-  cancelSettle();
   blockedClick = false;
+  if (event.target instanceof Element && event.target.closest('a, button:not(.pick), input, label, select')) return;
+  cancelSettle();
   const width = frames[0].offsetWidth * .99;
+  reel.dataset.held = '';
   drag = {id:event.pointerId, x:event.clientX, y:event.clientY, origin:position, width,
     lastX:event.clientX, time:event.timeStamp, velocity:0, active:false};
 });
@@ -108,12 +128,13 @@ reel.addEventListener('pointermove',event => {
   draw();
 });
 function release(event: PointerEvent) {
-  // On touch, capture transfers from the link to the reel during the first move.
+  // On touch, capture transfers from the target to the reel during the first move.
   if (event.type === 'lostpointercapture' && event.target !== reel) return;
   if (event.pointerId !== drag?.id) return;
   const last = drag;
   drag = null;
   delete reel.dataset.dragging;
+  delete reel.dataset.held;
   if (!last.active) {
     if (Math.abs(aim - position) > .002) settle(aim,true,false);
     return;
@@ -138,19 +159,15 @@ reel.addEventListener('wheel',e => {
   wheelTime = e.timeStamp;
   if (gap > 115 || e.deltaMode === 1) advance(Math.sign(dx));
 },{passive:false});
-reel.addEventListener('focusin',e => {
-  if (!(e.target instanceof HTMLAnchorElement)) return;
-  const index = frames.indexOf(e.target);
-  if (drag || index < 0 || index === selected || !e.target.matches(':focus-visible')) return;
-  settle(index, false);
-});
-
-
 reel.addEventListener('click', e => {
-  if (blockedClick && e.detail) e.preventDefault();
+  if (blockedClick && e.detail) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
   blockedClick = false;
-});
+}, true);
 document.addEventListener('keydown', e => {
+  if (e.target instanceof Element && e.target.closest('input, select, textarea, [contenteditable]')) return;
   if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.defaultPrevented) return;
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     e.preventDefault();
@@ -164,15 +181,16 @@ window.addEventListener('resize', () => {
   if (drag && drag.width !== frames[0].offsetWidth * .99) {
     drag = null;
     delete reel.dataset.dragging;
+    delete reel.dataset.held;
     settle(aim, false);
   }
 });
 
 let initial = history.state?.selected;
-if (!Number.isInteger(initial)) {
-  initial = Math.max(0, frames.findIndex(frame => frame.href === document.referrer));
+if (!Number.isInteger(initial) || initial < 0 || initial >= size) {
+  initial = Math.max(0, frames.findIndex(frame => new URL(frame.dataset.href!, location.origin).href === document.referrer));
 }
 settle(initial, false);
 reel.dataset.ready = '';
 find('[data-hint]').textContent = finePointer.matches
-  ? 'Drag to browse, click to open' : 'Swipe to browse, tap to open';
+  ? 'Drag or use the arrows' : 'Swipe to browse';

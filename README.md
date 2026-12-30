@@ -1,20 +1,21 @@
 # Jester Carl C. Tiedra
 
-[View the portfolio](https://mynjstr.github.io/) · [About](https://mynjstr.github.io/about/) · [GitHub profile](https://github.com/mynjstr)
+[View the portfolio](https://mynjstr.github.io/) · [Experience](https://mynjstr.github.io/experience/) · [About and contact](https://mynjstr.github.io/about/) · [GitHub profile](https://github.com/mynjstr)
 
-A computer engineering portfolio covering network design, software development, data analysis, applied AI and quality assurance. Each case study describes the project and my contribution. The gallery supports touch, mouse and keyboard navigation. A text index gives visitors a direct link to every project.
+I’m a computer engineering student at the Polytechnic University of the Philippines. This site presents my software, network engineering, data analysis and applied AI projects. My [experience](https://mynjstr.github.io/experience/) includes a software quality assurance internship at Nexus Cloud IT Solutions.
 
-## Selected work
+## Interactive projects
 
-| Case study | Focus |
+| Case study | What to try |
 | --- | --- |
-| [Enterprise Network Architecture](https://mynjstr.github.io/projects/network/) | Documenting a two-floor office network and testing connectivity in Cisco Packet Tracer |
-| [CodeTunes](https://mynjstr.github.io/projects/codetunes/) | Visualizing data structures and shortest paths with Python and Flask |
-| [Fragrance Ratings](https://mynjstr.github.io/projects/fragrance-ratings/) | Measuring how minimum sample size affects a brand ranking |
-| [NovaMart](https://mynjstr.github.io/projects/novamart/) | Coordinating specialist agents for a returns workflow |
-| [Chatbot Evaluation](https://mynjstr.github.io/projects/chatbot-evaluation/) | Evaluating how a support chatbot handles incomplete bug reports |
-| [Customer Support Agent](https://mynjstr.github.io/projects/customer-support/) | Integrating pricing and support tools in an Amazon Bedrock AgentCore lab |
-| [Software QA Internship](https://mynjstr.github.io/projects/qa/) | Manual testing of a web application and defect reporting |
+| [CodeTunes](https://mynjstr.github.io/projects/codetunes/) | Remove a record from a linked list and compare stack and queue behavior |
+| [Enterprise Network Architecture](https://mynjstr.github.io/projects/network/) | Replay a ping before and after a routing repair, then inspect both floors in the Packet Tracer diagrams |
+| [NovaMart](https://mynjstr.github.io/projects/novamart/) | Adjust the age of a sample order and change the membership tier to test a return policy |
+| [Chatbot Evaluation](https://mynjstr.github.io/projects/chatbot-evaluation/) | Change the details of a bug report and see which question the bot should ask next |
+| [Customer Support Agent](https://mynjstr.github.io/projects/customer-support/) | Compare loyalty quotes with the redemption service available and unavailable |
+| [Fragrance Ratings](https://mynjstr.github.io/projects/fragrance-ratings/) | Vary a sample threshold to see how it changes a ranking drawn from 24,063 fragrances |
+
+The previews run in the browser. They demonstrate selected behaviors from the projects using representative inputs, test outcomes and aggregate analysis results. Each case study explains the original implementation and my role. Opening a case study preserves the demo choices for the current tab when session storage is available.
 
 ## Technology stack
 
@@ -22,7 +23,7 @@ A computer engineering portfolio covering network design, software development, 
 | --- | --- | --- |
 | Static site | Astro 7 | Generate HTML and individual project routes at build time |
 | Content | Markdown, Astro content collections, Zod | Validate project metadata and render the case studies |
-| Interaction | TypeScript 6 in strict mode | Handle dragging, keyboard input, motion settings and diagram inspection |
+| Interaction | TypeScript 6 in strict mode | Implement the demos, gallery controls, motion settings and diagram viewer |
 | Presentation | CSS, Web Animations API, View Transitions | Adapt the layout and animate navigation in supporting browsers |
 | Verification | Astro Check and Playwright | Check types and exercise the production build in Chrome |
 | Hosting | GitHub Pages | Serve the generated site over HTTPS |
@@ -36,10 +37,10 @@ The deployed site is static. Images and fonts are served from the same origin. T
 | `src/content/projects/` | One Markdown document per case study |
 | `src/content.config.ts` | Schema for project metadata |
 | `src/projects.ts` | Shared gallery order |
-| `src/pages/` | Home, About and generated project pages |
-| `src/layouts/` and `src/components/` | Document shell, covers and diagram viewer |
+| `src/pages/` | Home, Experience, About and generated project pages |
+| `src/layouts/` and `src/components/` | Document shell, interactive previews and diagram viewer |
 | `src/scripts/` and `src/styles/` | Browser behavior and visual design |
-| `public/` | Fonts, licenses, photographs, diagrams and site icon |
+| `public/` | Licensed fonts, portrait, project screenshots and site icon |
 | `tests/` | Browser tests and local preview setup |
 | `docs/` | Generated GitHub Pages output |
 
@@ -66,14 +67,14 @@ Open the local URL printed by Astro. Run commands from the repository root.
 | `npm test` | Test the built pages with a dedicated loopback server |
 | `npm run verify` | Run the checks, build and browser suite in sequence |
 
-The browser suite covers project navigation, image loading with external requests blocked, gestures, history, keyboard control, touch layout, diagram magnification, reduced motion and navigation without JavaScript.
+The browser suite exercises the demos, input and navigation behavior, motion preferences, the small-screen touch layout and the site without JavaScript. It also checks asset loading with external requests blocked.
 
 ## Adding a project
 
 1. Copy an existing Markdown file in `src/content/projects/` and give it a unique lowercase filename.
-2. Set its order, title, discipline, project context and summary. Describe the work and individual contribution in the body.
-3. Add a licensed WebP cover to `public/assets/images/`. Set its filename, dimensions and horizontal focal point in the front matter. Record the source in [CREDITS.md](CREDITS.md).
-4. Run `npm run verify` and check both the desktop and phone layouts. Review the generated files for private material.
+2. Set the order, title, field, context, technology list, summary and section heading. Describe the implementation and individual contribution in the body.
+3. Build an interactive example in `src/components/previews/`. Register it by filename stem in `src/components/Preview.astro` and add the neighboring gallery view to `src/components/SidePreview.astro`. Use local assets and record any sources in [CREDITS.md](CREDITS.md).
+4. Add a Playwright test for the new interaction. Run `npm run verify` and check both the desktop and phone layouts. Review the generated files for private material.
 
 ## Publishing
 
@@ -83,4 +84,4 @@ The default GitHub Pages domain is used with a public repository. The static fil
 
 ## Credits and project materials
 
-See [CREDITS.md](CREDITS.md) for photography, font licenses and diagram attribution. Case studies summarize academic, team and internship work. The public repository contains the portfolio implementation and selected illustrations. Private code, simulation files, internal reports and contact records are excluded.
+See [CREDITS.md](CREDITS.md) for font licenses and project image attribution. This repository contains the public site and its demonstrations. The underlying application repositories, simulation file, group report, employer materials and personal references remain private.
