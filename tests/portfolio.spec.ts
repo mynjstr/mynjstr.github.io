@@ -96,7 +96,7 @@ test('CodeTunes preserves the selected lab and updates linked list, stack and qu
   await page.goto('/');
   await page.locator('.disc').nth(2).click();
   await page.locator('[data-remove]').click();
-  await expect(page.locator('[data-log]')).toContainText('02 now links to 04');
+  await expect(page.locator('[data-log]')).toContainText('Bass now links to Vox');
   await page.locator('.frame[aria-current] .expand').click();
   await expect(page).toHaveURL(/codetunes\//);
   await expect(page.locator('.disc')).toHaveCount(3);
@@ -104,10 +104,10 @@ test('CodeTunes preserves the selected lab and updates linked list, stack and qu
   await page.locator('[data-add]').click();
   await expect(page.locator('[data-add]')).toBeDisabled();
   await page.locator('[data-remove]').click();
-  await expect(page.locator('[data-log]')).toContainText('Removed 05');
+  await expect(page.locator('[data-log]')).toContainText('Removed Brass');
   await page.locator('[data-lab=queue]').click();
   await page.locator('[data-remove]').click();
-  await expect(page.locator('[data-log]')).toContainText('Removed 01');
+  await expect(page.locator('[data-log]')).toContainText('Removed Drums');
   await page.locator('[data-reset]').click();
   await expect(page.locator('.disc')).toHaveCount(4);
 });

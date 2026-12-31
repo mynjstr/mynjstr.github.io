@@ -4,6 +4,7 @@ title: "Chatbot Evaluation"
 field: "AI evaluation"
 meta: "AWS and Udacity course project"
 stack: ["Nova Pro","Amazon Bedrock","AWS Lambda","Python"]
+finding: "A bug report needs a symptom, the action that triggered it and the device or browser."
 contribution: "I tested five prompts and revised how the chatbot handles incomplete bug reports."
 summary: "A support chatbot tried to file some bugs too early. Other times it asked customers to repeat steps they had already provided. I revised its instructions to distinguish those cases."
 noteTitle: "Testing the decision"

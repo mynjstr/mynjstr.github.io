@@ -4,7 +4,6 @@ const reel = find('[data-reel]');
 const frames = all('.frame');
 const size = frames.length;
 const title = find<HTMLAnchorElement>('[data-title]');
-const counter = find('[data-count]');
 const wrap = (n: number) => ((n % size) + size) % size;
 let selected = 0, position = 0, aim = 0, turn = 0;
 let blockedClick = false, settleFrame = 0, wheelTime = -Infinity;
@@ -36,7 +35,6 @@ function label(index: number, animate: boolean) {
   const changed = selected !== index;
   selected = index;
   const project = frames[index];
-  counter.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(size).padStart(2,'0');
   find('[data-category]').textContent = project.dataset.field!;
   title.textContent = project.dataset.name!;
   title.href = project.dataset.href!;
@@ -46,7 +44,7 @@ function label(index: number, animate: boolean) {
   code.setAttribute('aria-label', 'View ' + project.dataset.name + ' demo code on GitHub');
   const action = find<HTMLAnchorElement>('[data-try]');
   action.href = title.href;
-  action.setAttribute('aria-label', 'View project ' + project.dataset.name);
+  action.setAttribute('aria-label', 'Read case study for ' + project.dataset.name);
   frames.forEach((frame,i) => {
     const active = i === index;
     frame.querySelector<HTMLElement>('.preview')!.inert = !active;

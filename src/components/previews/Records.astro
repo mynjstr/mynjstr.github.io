@@ -2,13 +2,13 @@
 interface Props { detail?: boolean }
 const { detail } = Astro.props;
 ---
-<h2><svg viewBox="0 0 30 26" width="26" height="24" aria-hidden="true"><path d="M2 11v5m6-12v18m7-20v22m7-18v14m6-9v4" fill="none" stroke="#ff8c44" stroke-width="3" stroke-linecap="round"/></svg>{detail ? 'Playlist' : 'CodeTunes'}</h2>
+<h2><svg viewBox="0 0 30 26" width="26" height="24" aria-hidden="true"><path d="M2 11v5m6-12v18m7-20v22m7-18v14m6-9v4" fill="none" stroke="#ff8c44" stroke-width="3" stroke-linecap="round"/></svg>{detail ? 'Record player' : 'Drop the bass.'}</h2>
 <div class="choices" role="group" aria-label="Choose a lab">
   <button data-lab="list" aria-pressed="true">Linked list</button>
   <button data-lab="stack" aria-pressed="false">Stack</button>
   <button data-lab="queue" aria-pressed="false">Queue</button>
 </div>
-<p class="guide" data-rule>Choose a record to remove it. Watch its neighbors reconnect.</p>
+<p class="guide" data-rule>Choose a record to remove from the playlist.</p>
 <ol class="records" aria-label="Records in order"></ol>
 <div class="actions">
   <button data-add>Add record</button>

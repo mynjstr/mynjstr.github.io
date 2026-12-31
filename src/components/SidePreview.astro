@@ -2,16 +2,12 @@
 import { samples } from '../samples';
 interface Props { id: string }
 const { id } = Astro.props;
-const graph = id === 'network' || id === 'chatbot-evaluation';
-const ring = id === 'novamart' || id === 'customer-support';
-const pairs = id === 'network'
-  ? [[0,1],[0,2],[1,3],[1,4],[2,3],[2,4],[3,5],[3,6],[4,7],[4,8]]
-  : [[0,1],[0,2],[1,3],[2,4],[3,5],[3,6],[4,7],[4,8]];
+const pairs = [[0,1],[0,2],[1,3],[1,4],[2,3],[2,4],[3,5],[3,6],[4,7],[4,8]];
 const nodes = [[150,34],[80,96],[220,96],[80,168],[220,168],[45,230],[115,230],[185,230],[255,230]];
 ---
 <div class="glimpse" aria-hidden="true">
   <svg viewBox="0 0 300 270" fill="none" stroke="currentColor">
-    {graph && <>
+    {id === 'network' && <>
       {pairs.map(([a,b]) => <line x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} opacity=".75" />)}
       {nodes.map(([cx,cy],i) => <g>
         <circle cx={cx} cy={cy} r={i===0?26:18} fill="#191918" />
@@ -30,11 +26,22 @@ const nodes = [[150,34],[80,96],[220,96],[80,168],[220,168],[45,230],[115,230],[
       <circle r="51" fill="currentColor"/>
       <circle r="8" fill="#191918"/>
     </g>}
-    {ring && <g transform="translate(150 135)">
-      <circle r="116" pathLength="90" stroke-dasharray=".45 .55" stroke-width="12"/>
-      <circle r="90" stroke-opacity=".23" stroke-width="16"/>
-      <circle r="90" pathLength="100" stroke-dasharray={id==='novamart'?'70 30':'66 34'} stroke-width="16" transform="rotate(-90)"/>
-      <text text-anchor="middle" y="15" fill="currentColor" stroke="none" font-size="53" font-weight="650">{id === 'novamart'?'21d':'$99'}</text>
+    {id === 'novamart' && <g stroke-width="2">
+      <path d="M60 47h180v174H60zM60 91h180M97 32v30m106-30v30"/>
+      {Array.from({length:21},(_,i) => <circle cx={87+i%7*21} cy={114+Math.floor(i/7)*27} r="5" stroke="none" fill={i===20?'#ff7a39':'currentColor'} opacity={i < 14 ? .51 : 1}/>)}
+      <path d="M80 190h140" opacity=".45"/>
+      <circle cx="213" cy="168" r="10"/>
+    </g>}
+    {id === 'chatbot-evaluation' && <g stroke-width="2">
+      <path d="M44 47h180v108H99l-33 28v-28H44Z"/>
+      <path d="M71 80h119M71 101h76M71 122h94" opacity=".7"/>
+      <path d="M134 135h120v74h-20v23l-28-23h-72Z" fill="#191918"/>
+      {[170,194,218].map(x=><circle cx={x} cy="172" r="5" fill="currentColor"/>)}
+    </g>}
+    {id === 'customer-support' && <g stroke-width="2">
+      <path d="M67 30h166v205l-17-10-16 10-16-10-16 10-18-10-18 10-16-10-16 10-16-10-17 10Z"/>
+      <path d="M92 65h60m16 0h40M92 89h52m38 0h26M92 113h76m20 0h20M92 138h116" opacity=".75"/>
+      <text x="150" y="192" text-anchor="middle" fill="currentColor" stroke="none" font-size="47" font-weight="650">$99</text>
     </g>}
   </svg>
 </div>

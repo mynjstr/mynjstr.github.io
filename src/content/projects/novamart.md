@@ -4,6 +4,7 @@ title: "NovaMart"
 field: "AI orchestration"
 meta: "AWS and Udacity course project"
 stack: ["Python","Amazon Bedrock","Strands Agents","DynamoDB"]
+finding: "The same return request gets three different decisions when the membership tier changes."
 contribution: "I parallelized three policy lookups and sent ambiguous returns to a support specialist."
 summary: "For a return request, one agent checks the order date and another checks the membership tier. I designed the workflow that combines their answers."
 noteTitle: "When a policy is missing"

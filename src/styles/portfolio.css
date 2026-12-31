@@ -125,7 +125,6 @@
   text-transform: uppercase;
 }
 #tiedra-folio .caption p {display: flex; gap: 6px 1.5em; justify-content: center; flex-wrap: wrap; color: var(--quiet)}
-#tiedra-folio [data-count] {color: var(--ember); font-variant-numeric: tabular-nums}
 #tiedra-folio .caption h2 {
   margin-top: 4px;
   font: 400 clamp(24px,3.5cqw,54px)/1.18 var(--display);
