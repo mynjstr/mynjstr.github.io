@@ -6,7 +6,7 @@ import { demoSource, orderedProjects } from '../projects';
 const projects = await orderedProjects();
 const first = projects[0];
 ---
-<Layout page="work" title="Computer Engineering" description="Selected work by Jester Carl C. Tiedra in network engineering, software development, data analysis and applied AI.">
+<Layout page="work" title="Selected work" description="Selected work by Jester Carl C. Tiedra in network engineering, software development, data analysis and applied AI.">
   <main id="main" data-page="work">
     <div class="nameplate">
       <h1><span>Jester Carl</span> <span>C. Tiedra</span></h1>
@@ -34,12 +34,58 @@ const first = projects[0];
           <div class="byline" data-contribution-text>{first.data.contribution}</div>
           <div class="project-links">
             <a class="try-link" data-try href={`/projects/${first.id}/`}>Read case study <span aria-hidden="true">→</span></a>
-            <a class="code-link" data-code href={demoSource(first.id)}>Demo source on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="code-link" data-code href={demoSource(first.id)}>View source on GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <button class="direction next" data-step="1" aria-label="Next project" type="button">
           <svg viewBox="0 0 50 20" width="45" height="20" aria-hidden="true"><path d="M1 10h47M38 1l10 9-10 9"/></svg>
         </button>
+      </div>
+    </section>
+    <section class="route-story" aria-labelledby="route-story-title" data-scroll-story>
+      <header class="route-story-heading">
+        <p class="folio">Project notes</p>
+        <h2 id="route-story-title">What changes when the input changes?</h2>
+        <p>Three examples from my work. A track changes order, a packet needs a route back and a return may need a person to review it.</p>
+      </header>
+      <div class="route-layout">
+        <div class="route-sequence">
+          <article class="route-note" data-route-note="codetunes" data-active>
+            <p class="route-project">CodeTunes</p>
+            <h3>Removing a track reconnects its neighbors.</h3>
+            <p>I built the linked list backend in Flask and made list, stack and queue operations visible in the interface.</p>
+            <a href="/projects/codetunes/">Read the CodeTunes case study <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="route-note" data-route-note="network">
+            <p class="route-project">Enterprise Network Architecture</p>
+            <h3>The ping needs a route back.</h3>
+            <p>The workstation reached the simulated ISP server, but got no reply. I added the missing return route and tested the ping again.</p>
+            <a href="/projects/network/">Read the network case study <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="route-note" data-route-note="novamart">
+            <p class="route-project">NovaMart</p>
+            <h3>A missing membership tier needs review.</h3>
+            <p>Return, shipping and warranty checks run together. If membership details are missing, the request goes to a support specialist.</p>
+            <a href="/projects/novamart/">Read the NovaMart case study <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <figure class="route-stage" aria-hidden="true">
+          <div class="route-shadow" data-route-shadow></div>
+          <div class="route-art" data-route-art data-step="codetunes">
+            <div class="route-orbit route-orbit-one"></div>
+            <div class="route-orbit route-orbit-two"></div>
+            <div class="route-layer route-layer-back"></div>
+            <div class="route-layer route-layer-middle"></div>
+            <div class="route-layer route-layer-top"></div>
+            <svg class="route-circuit" viewBox="0 0 280 190" fill="none" aria-hidden="true">
+              <path d="M34 98h45c27 0 23-44 48-44h27c25 0 20 44 47 44h45M127 54v82" />
+              <circle data-node="network" cx="34" cy="98" r="9" />
+              <circle data-node="codetunes" cx="127" cy="54" r="9" />
+              <circle data-node="novamart" cx="246" cy="98" r="9" />
+              <circle class="route-junction" cx="127" cy="136" r="6" />
+            </svg>
+          </div>
+        </figure>
       </div>
     </section>
     <section class="index" aria-labelledby="work-list">
@@ -51,7 +97,7 @@ const first = projects[0];
               <span>{data.title}</span>
               <small>{data.finding}</small>
             </a>
-            <a class="code-link" href={demoSource(id)} aria-label={'View ' + data.title + ' demo code on GitHub'}>Demo source <span aria-hidden="true">↗</span></a>
+            <a class="code-link" href={demoSource(id)} aria-label={'View ' + data.title + ' source code on GitHub'}>Source code <span aria-hidden="true">↗</span></a>
           </li>
         ))}
       </ol>
@@ -59,3 +105,4 @@ const first = projects[0];
   </main>
 </Layout>
 <script src="../scripts/gallery.ts"></script>
+<script src="../scripts/route-story.ts"></script>

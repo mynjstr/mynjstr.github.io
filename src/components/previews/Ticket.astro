@@ -15,7 +15,7 @@ const details = [
     </label>
   ))}
 </div>
-<p class="feedback" data-state>2 of 3 details · Support asks</p>
+<p class="feedback" data-state>2 of 3 details provided. The bot asks a follow-up.</p>
 <output class="reply" data-reply>Which device or browser were you using?</output>
 <script>
   import { all, find } from '../../scripts/controls';
@@ -24,8 +24,8 @@ const details = [
   function reply() {
     const missing = fields.filter(field => !field.checked);
     find('[data-state]').textContent = missing.length
-      ? (fields.length - missing.length) + ' of 3 details · Support asks'
-      : '3 of 3 details · Draft prepared';
+      ? (fields.length - missing.length) + ' of 3 details provided. The bot asks a follow-up.'
+      : 'All 3 details provided. A bug report is ready.';
     find('[data-reply]').textContent = missing[0]?.dataset.question ?? 'Ready for review. All three details are present.';
   }
   rememberInputs('ticket', fields, reply);

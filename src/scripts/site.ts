@@ -19,6 +19,23 @@ media.addEventListener('change', syncMotion);
 window.addEventListener('pageshow', syncMotion);
 syncMotion();
 
+const intro = find<HTMLElement>('#intro');
+if (intro) {
+  const finish = () => {
+    intro.hidden = true;
+    delete document.documentElement.dataset.intro;
+    try { sessionStorage.setItem('jt-intro-seen','1'); } catch {}
+  };
+  if (document.documentElement.dataset.intro === 'on' && moving()) {
+    try { sessionStorage.setItem('jt-intro-seen','1'); } catch {}
+    window.setTimeout(() => {
+      intro.dataset.exit = '';
+      window.setTimeout(finish,220);
+    },320);
+    intro.querySelector('.intro-skip')?.addEventListener('click',finish);
+  } else finish();
+}
+
 document.addEventListener('keydown', event => {
   if (!event.defaultPrevented && !event.repeat && event.key === 'Escape' && location.pathname !== '/' && !document.querySelector('dialog[open]')) {
     location.assign('/');

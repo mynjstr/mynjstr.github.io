@@ -1,0 +1,197 @@
+#tiedra-folio .route-story {
+  width:min(90%,1240px);
+  margin:clamp(76px,9cqw,140px) auto 0;
+  padding-top:clamp(24px,3cqw,46px);
+  border-top:1px solid #4d5148;
+}
+#tiedra-folio .route-story-heading {max-width:820px}
+#tiedra-folio .route-story-heading .folio {color:var(--quiet)}
+#tiedra-folio .route-story-heading h2 {
+  margin-top:9px;
+  font:400 clamp(38px,5.1cqw,76px)/1.08 var(--display);
+  letter-spacing:-.045em;
+  text-wrap:balance;
+}
+#tiedra-folio .route-story-heading > p:last-child {
+  max-width:60ch;
+  margin-top:14px;
+  color:var(--quiet);
+  font-size:clamp(16px,1.4cqw,20px);
+  text-wrap:pretty;
+}
+#tiedra-folio .route-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(360px,.96fr);
+  align-items:stretch;
+  gap:clamp(26px,5cqw,82px);
+  margin-top:clamp(22px,3cqw,48px);
+}
+#tiedra-folio .route-sequence {min-width:0}
+#tiedra-folio .route-note {
+  min-height:clamp(350px,51svh,550px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  gap:12px;
+  padding:clamp(24px,3cqw,48px) 0;
+  border-top:1px solid #4d5148;
+}
+#tiedra-folio .route-note:last-child {border-bottom:1px solid #4d5148}
+#tiedra-folio .route-project {
+  color:var(--quiet);
+  font-size:13px;
+  font-weight:650;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+#tiedra-folio .route-note h3 {
+  max-width:18ch;
+  font:400 clamp(29px,3.1cqw,48px)/1.1 var(--display);
+  letter-spacing:-.04em;
+  text-wrap:balance;
+}
+#tiedra-folio .route-note > p:not(.route-project) {
+  max-width:47ch;
+  color:#dedbd2;
+  font-size:clamp(17px,1.45cqw,22px);
+  text-wrap:pretty;
+}
+#tiedra-folio .route-note > a {
+  margin-top:8px;
+  color:var(--ember);
+  font-size:clamp(15px,1.25cqw,18px);
+}
+#tiedra-folio .route-note[data-active] .route-project {color:var(--ember)}
+#tiedra-folio .route-stage {
+  position:sticky;
+  top:calc(50svh - 265px);
+  align-self:start;
+  height:clamp(390px,58svh,600px);
+  min-height:390px;
+  display:grid;
+  place-items:center;
+  margin:0;
+  perspective:1100px;
+  perspective-origin:50% 46%;
+}
+#tiedra-folio .route-shadow {
+  position:absolute;
+  left:50%;
+  bottom:13%;
+  width:min(72%,310px);
+  height:54px;
+  border-radius:50%;
+  background:#11140f;
+  filter:blur(18px);
+  opacity:.72;
+  transform:translateX(calc(-50% + var(--shadow-shift,0px))) scaleX(var(--shadow-size,1));
+}
+#tiedra-folio .route-art {
+  position:relative;
+  width:min(100%,420px);
+  height:370px;
+  transform-style:preserve-3d;
+  transform:translate3d(0,var(--route-lift,0px),0) rotateX(58deg) rotateY(var(--route-angle,0deg)) rotateZ(-24deg);
+  will-change:transform;
+}
+#tiedra-folio .route-layer,
+#tiedra-folio .route-orbit {
+  position:absolute;
+  left:50%;
+  top:50%;
+  pointer-events:none;
+}
+#tiedra-folio .route-layer {
+  width:260px;
+  height:178px;
+  border:1px solid #747a67;
+  border-radius:24px;
+  transform-style:preserve-3d;
+}
+#tiedra-folio .route-layer-back {
+  background:#20231d;
+  box-shadow:0 14px 0 #1b1e18,0 36px 38px #11140f88;
+  transform:translate3d(-50%,-50%,-48px) rotateZ(-9deg);
+}
+#tiedra-folio .route-layer-middle {
+  background:#343a30;
+  box-shadow:0 12px 0 #252921;
+  transform:translate3d(-50%,-50%,-13px) rotateZ(5deg);
+}
+#tiedra-folio .route-layer-top {
+  background:#41483a;
+  border-color:#858a76;
+  box-shadow:0 12px 24px #11140f66;
+  transform:translate3d(-50%,-50%,20px) rotateZ(-4deg);
+}
+#tiedra-folio .route-orbit {
+  border:1px solid #b6b8a8;
+  border-radius:50%;
+  opacity:.7;
+  transform-style:preserve-3d;
+}
+#tiedra-folio .route-orbit-one {
+  width:330px;
+  height:226px;
+  transform:translate3d(-50%,-50%,100px) rotateZ(23deg);
+}
+#tiedra-folio .route-orbit-two {
+  width:218px;
+  height:310px;
+  border-color:#eea278;
+  opacity:.58;
+  transform:translate3d(-50%,-50%,76px) rotateZ(58deg);
+}
+#tiedra-folio .route-circuit {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:260px;
+  height:178px;
+  overflow:visible;
+  transform:translate3d(-50%,-50%,64px) rotateZ(-4deg);
+}
+#tiedra-folio .route-circuit path {
+  stroke:#d1d0c2;
+  stroke-width:1.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+#tiedra-folio .route-circuit circle {
+  fill:#292d26;
+  stroke:#d1d0c2;
+  stroke-width:2;
+  transform-box:fill-box;
+  transform-origin:center;
+}
+#tiedra-folio .route-circuit .route-junction {fill:#8d977d;stroke:#c7caba}
+#tiedra-folio .route-art[data-step="codetunes"] [data-node="codetunes"],
+#tiedra-folio .route-art[data-step="network"] [data-node="network"],
+#tiedra-folio .route-art[data-step="novamart"] [data-node="novamart"] {
+  fill:var(--ember);
+  stroke:#ffcfad;
+}
+#tiedra-folio[data-motion-state="on"] .route-circuit circle {transition:transform .28s cubic-bezier(.2,.75,.25,1),fill .2s ease}
+#tiedra-folio[data-motion-state="on"] .route-art[data-step="codetunes"] [data-node="codetunes"],
+#tiedra-folio[data-motion-state="on"] .route-art[data-step="network"] [data-node="network"],
+#tiedra-folio[data-motion-state="on"] .route-art[data-step="novamart"] [data-node="novamart"] {transform:scale(1.35)}
+@container (max-width:720px) {
+  #tiedra-folio .route-story {margin-top:60px}
+  #tiedra-folio .route-layout {grid-template-columns:minmax(0,1fr) minmax(84px,28%);gap:10px}
+  #tiedra-folio .route-stage {container-type:inline-size;position:sticky;top:calc(50svh - 145px);height:290px;min-height:0;grid-column:2;grid-row:1;overflow:visible}
+  #tiedra-folio .route-art {width:100cqw;height:230px}
+  #tiedra-folio .route-layer {width:90cqw;height:62cqw;border-radius:12px}
+  #tiedra-folio .route-layer-back {transform:translate3d(-50%,-50%,-24px) rotateZ(-9deg)}
+  #tiedra-folio .route-layer-middle {transform:translate3d(-50%,-50%,-7px) rotateZ(5deg)}
+  #tiedra-folio .route-layer-top {transform:translate3d(-50%,-50%,10px) rotateZ(-4deg)}
+  #tiedra-folio .route-orbit-one {width:112cqw;height:76cqw;transform:translate3d(-50%,-50%,42px) rotateZ(23deg)}
+  #tiedra-folio .route-orbit-two {width:75cqw;height:105cqw;transform:translate3d(-50%,-50%,34px) rotateZ(58deg)}
+  #tiedra-folio .route-circuit {width:90cqw;height:62cqw;transform:translate3d(-50%,-50%,26px) rotateZ(-4deg)}
+  #tiedra-folio .route-note {min-height:clamp(270px,45svh,360px);gap:10px;padding:22px 0}
+  #tiedra-folio .route-note h3 {font-size:clamp(28px,7cqw,39px)}
+  #tiedra-folio .route-note > p:not(.route-project) {font-size:16px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #tiedra-folio .route-art {will-change:auto}
+}

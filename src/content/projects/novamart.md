@@ -4,8 +4,8 @@ title: "NovaMart"
 field: "AI orchestration"
 meta: "AWS and Udacity course project"
 stack: ["Python","Amazon Bedrock","Strands Agents","DynamoDB"]
-finding: "The same return request gets three different decisions when the membership tier changes."
-contribution: "I parallelized three policy lookups and sent ambiguous returns to a support specialist."
+finding: "A 21-day return is outside Basic’s 14-day window but inside Plus’s 30-day window."
+contribution: "I connected return, shipping and warranty checks, with manual review for missing details."
 summary: "For a return request, one agent checks the order date and another checks the membership tier. I designed the workflow that combines their answers."
 noteTitle: "When a policy is missing"
 ---

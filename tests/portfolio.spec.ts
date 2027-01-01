@@ -52,6 +52,15 @@ test('contact, portrait and internship have dedicated destinations', async ({ pa
 test('keyboard, history, rapid navigation and motion preferences', async ({ page }) => {
   await page.goto('/');
   await page.waitForSelector('[data-ready]');
+  await expect(page.locator('.mast')).toHaveCSS('position','sticky');
+  await page.locator('.index').scrollIntoViewIfNeeded();
+  await expect.poll(() => page.locator('.mast').evaluate(el => Math.round(el.getBoundingClientRect().top))).toBe(0);
+  await page.locator('[data-ready]').scrollIntoViewIfNeeded();
+  const reelBox = (await page.locator('[data-ready]').boundingBox())!;
+  await page.mouse.move(reelBox.x + reelBox.width/2,reelBox.y + reelBox.height/2);
+  await page.mouse.wheel(0,180);
+  await expect(page.locator('[data-title]')).toHaveText('Enterprise Network Architecture');
+  await page.locator('.previous').click();
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('[data-title]')).toHaveText('Enterprise Network Architecture');
   await page.keyboard.press('Enter');
@@ -72,8 +81,9 @@ test('keyboard, history, rapid navigation and motion preferences', async ({ page
 
 test('drag, reverse, resize and use a control without an accidental page open', async ({ page }) => {
   await page.goto('/');
+  await expect(page.locator('#intro')).toBeHidden();
   const box = (await page.locator('[data-ready]').boundingBox())!;
-  const y = box.y + 16;
+  const y = box.y + box.height*.92;
   await page.mouse.move(box.width*.55,y);
   await page.mouse.down();
   await page.mouse.move(box.width*.63,y,{steps:5});
@@ -155,10 +165,15 @@ test('touch, small screens, reduced motion and keyboard magnifier', async ({ bro
   await expect(page.locator('.disc')).toHaveCount(5);
   for (let i=0; i<6; i++) {
     const preview = page.locator('.frame[aria-current] .preview');
-    expect(await preview.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
+    const dimensions = await preview.evaluate(el => ({scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight}));
+    expect(dimensions.scrollWidth <= dimensions.clientWidth && dimensions.scrollHeight <= dimensions.clientHeight, JSON.stringify(dimensions)).toBe(true);
     await page.locator('.next').tap();
   }
   await page.locator('.next').tap();
+  await page.locator('[data-route-note="network"]').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-route-note="network"]')).toHaveAttribute('data-active','');
+  await expect(page.locator('[data-route-art]')).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   await page.locator('[data-try]').tap();
   await expect(page.locator('[data-replay]')).toBeHidden();
   for (const key of ['capture', 'first', 'second', 'map']) {
@@ -208,10 +223,11 @@ test('selecting a neighboring preview animates to a case and back to the same pr
     });
   });
   await page.goto('/');
+  await expect(page.locator('#intro')).toBeHidden();
   await page.waitForSelector('[data-ready]');
   const size = page.viewportSize()!;
   const box = (await page.locator('[data-ready]').boundingBox())!;
-  await page.mouse.click(size.width*.91, box.y + box.height/2);
+  await page.mouse.click(size.width*.78, box.y + box.height/2);
   await expect(page.locator('[data-title]')).toHaveText('Enterprise Network Architecture');
   await page.locator('.frame[aria-current] .expand').click();
   await expect(page).toHaveURL(/projects\/network\//);
@@ -273,4 +289,16 @@ test('a gallery selection stays centered and preserves the selected threshold', 
     expect(metrics.gap).toBeGreaterThan(0);
     expect(metrics.overflow).toBe(0);
   }
+});
+
+test('vertical project notes move the 3D route model with the current story', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#intro')).toBeHidden();
+  const model = page.locator('[data-route-art]');
+  await expect(model).toHaveAttribute('data-step','codetunes');
+  const initial = await model.evaluate(el => getComputedStyle(el).getPropertyValue('--route-angle'));
+  await page.locator('[data-route-note="network"]').scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-route-note="network"]')).toHaveAttribute('data-active','');
+  await expect(model).toHaveAttribute('data-step','network');
+  await expect.poll(() => model.evaluate(el => getComputedStyle(el).getPropertyValue('--route-angle'))).not.toBe(initial);
 });

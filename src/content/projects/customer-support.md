@@ -4,7 +4,7 @@ title: "Customer Support Agent"
 field: "Applied AI"
 meta: "AWS and Udacity course project"
 stack: ["AgentCore","Python","Strands Agents","AWS Lambda"]
-finding: "During a pricing outage, the agent quotes an estimate and leaves the customer’s points intact."
+finding: "During a pricing outage, the agent quotes $135 and preserves the customer’s 4,250 points."
 contribution: "I tested six support scenarios, including a pricing outage during point redemption."
 summary: "I connected an Amazon Bedrock agent to a pricing tool. I wanted the customer to get a useful estimate even when the tool couldn’t redeem their points."
 noteTitle: "Keeping the balance intact"

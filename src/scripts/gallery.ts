@@ -21,14 +21,19 @@ function cancelSettle() {
 }
 
 function draw() {
+  const mobile = matchMedia('(max-width:720px)').matches;
   frames.forEach((frame,i) => {
     const offset = wrap(i - position + size / 2) - size / 2;
-    const side = Math.min(1,Math.abs(offset));
+    const depth = Math.min(3,Math.abs(offset));
     const edge = offset < 0 ? 'left' : 'right';
     if (frame.dataset.side !== edge) frame.dataset.side = edge;
-    const scale = 1 - side * .135;
-    frame.style.transform = 'translate3d(' + (offset * 99) + '%,0,0) rotateY(' + turn + 'deg) scale(' + scale + ')';
-    frame.style.opacity = String(1 - side * .24);
+    const scale = 1 - depth * .085;
+    const drop = depth * (mobile ? 22 : 36);
+    const spread = mobile ? 70 : 58;
+    const angle = Math.max(-11,Math.min(11,turn - offset * 3.2));
+    frame.style.zIndex = String(Math.max(1,40 - Math.round(depth * 9)));
+    frame.style.transform = 'translate3d(' + (offset * spread) + '%,' + drop + 'px,' + (-depth * 35) + 'px) rotateY(' + angle + 'deg) rotateX(' + (depth * 1.2) + 'deg) scale(' + scale + ')';
+    frame.style.opacity = String(1 - depth * .11);
   });
 }
 function label(index: number, animate: boolean) {
@@ -41,7 +46,7 @@ function label(index: number, animate: boolean) {
   find('[data-contribution-text]').textContent = project.dataset.contribution!;
   const code = find<HTMLAnchorElement>('[data-code]');
   code.href = project.dataset.source!;
-  code.setAttribute('aria-label', 'View ' + project.dataset.name + ' demo code on GitHub');
+  code.setAttribute('aria-label', 'View ' + project.dataset.name + ' source code on GitHub');
   const action = find<HTMLAnchorElement>('[data-try]');
   action.href = title.href;
   action.setAttribute('aria-label', 'Read case study for ' + project.dataset.name);
@@ -73,7 +78,7 @@ function settle(target: number, animate = true, persist = true) {
     return;
   }
   const time = performance.now();
-  const ms = limit(200 + Math.abs(distance) * 80,225,295);
+  const ms = limit(360 + Math.abs(distance) * 38,360,510);
   function tick(now: number) {
     const v = limit((now - time) / ms,0,1);
     position = start + distance * (1 - (1 - v) ** 3.5);
@@ -154,12 +159,13 @@ for (const type of ['pointerup','pointercancel','lostpointercapture'] as const) 
 reel.addEventListener('pointerleave',e => { if (!drag?.active) release(e); });
 reel.addEventListener('wheel',e => {
   if (e.ctrlKey || drag) return;
-  const dx = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
-  if (!dx || (!e.shiftKey && Math.abs(dx) <= Math.abs(e.deltaY))) return;
+  const horizontal = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX;
+  const delta = Math.abs(horizontal) > Math.abs(e.deltaY) ? horizontal : e.deltaY;
+  if (!delta) return;
   e.preventDefault();
   const gap = e.timeStamp - wheelTime;
   wheelTime = e.timeStamp;
-  if (gap > 115 || e.deltaMode === 1) advance(Math.sign(dx));
+  if (gap > 115 || e.deltaMode === 1) advance(Math.sign(delta));
 },{passive:false});
 reel.addEventListener('click', e => {
   if (blockedClick && e.detail) {

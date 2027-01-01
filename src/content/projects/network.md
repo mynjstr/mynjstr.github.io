@@ -2,7 +2,7 @@
 order: 2
 title: "Enterprise Network Architecture"
 field: "Network engineering"
-meta: "Group project · 2026"
+meta: "Group project, 2026"
 stack: ["Packet Tracer","Cisco IOS","OSPF","HSRP","VLANs"]
 finding: "A two-floor office network with 136 links, separate VLANs and redundant uplinks."
 contribution: "I traced a failed ping to a missing return route and verified the repair in Packet Tracer."

@@ -26,7 +26,7 @@ const { Content } = await render(project);
     <article class="case-study">
       <div class="paper-nav">
         <a href="/"><span aria-hidden="true">←</span> All projects</a>
-        <a class="code-link" href={demoSource(project.id)}>View demo code on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="code-link" href={demoSource(project.id)}>View source on GitHub <span aria-hidden="true">↗</span></a>
       </div>
       <header class="story">
         <p class="folio">{data.meta}</p>
@@ -56,7 +56,11 @@ const { Content } = await render(project);
           </button>
         </section>
       )}
-      <a class="following" href={`/projects/${next.id}/`}>Next project · {next.data.title} ↗</a>
+      <a class="following" href={`/projects/${next.id}/`}>
+        <span class="following-label">Next project</span>
+        <span class="following-title">{next.data.title}</span>
+        <span class="following-arrow" aria-hidden="true">↗</span>
+      </a>
     </article>
     {["codetunes", "network"].includes(project.id) && <ImageViewer />}
   </main>
